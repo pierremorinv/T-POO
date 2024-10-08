@@ -20,33 +20,30 @@ defmodule TpooWeb.Router do
     get "/", PageController, :home
   end
 
-  # Other scopes may use custom stacks.
   scope "/api", TpooWeb do
     pipe_through :api
 
+    # User routes
     get "/users", UserController, :index
     get "/users/:id", UserController, :show
     post "/users", UserController, :create
     put "/users/:id", UserController, :update
     delete "/users/:id", UserController, :delete
 
-    get "/workingtime/:userID", WorkingtimeController, :index
-    get "/workingtime/:userID/:id", WorkingtimeController, :show
-    post "/workingtime/:userID", WorkingtimeController, :create
-    put "/workingtime/:id", WorkingtimeController, :update
-    delete "/workingtime/:id", WorkingtimeController, :delete
+    # Working time routes
+    get "/workingtime/:user_id", WorkingtimeController, :index  # Liste toutes les heures de travail d'un utilisateur
+    get "/workingtime/:user_id/:id", WorkingtimeController, :show  # Récupère une heure de travail spécifique
+    post "/workingtime/:user_id", WorkingtimeController, :create  # Crée une nouvelle heure de travail
+    put "/workingtime/:user_id/:id", WorkingtimeController, :update  # Met à jour une heure de travail
+    delete "/workingtime/:user_id/:id", WorkingtimeController, :delete  # Supprime une heure de travail
 
-    get "/clocks/:userID", ClockController, :show
-    post "/clocks/:userID", ClockController, :create
-   end
+    # Clock routes
+    get "/clocks/:user_id", ClockController, :show
+    post "/clocks/:user_id", ClockController, :create
+  end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:tpoo, :dev_routes) do
-    # If you want to use the LiveDashboard in production, you should put
-    # it behind authentication and allow only admins to access it.
-    # If your application does not have an admins-only section yet,
-    # you can use Plug.BasicAuth to set up some basic authentication
-    # as long as you are also using SSL (which you should anyway).
     import Phoenix.LiveDashboard.Router
 
     scope "/dev" do

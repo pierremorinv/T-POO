@@ -214,36 +214,49 @@ defmodule Tpoo.Accounts do
   end
 
   @doc """
-  Gets a single workingtime.
-
-  Raises `Ecto.NoResultsError` if the Workingtime does not exist.
+  Returns the list of workingtimes for a specific user within a time range.
 
   ## Examples
 
-      iex> get_workingtime!(123)
-      %Workingtime{}
-
-      iex> get_workingtime!(456)
-      ** (Ecto.NoResultsError)
+      iex> list_workingtimes(1, ~U[2022-01-01 00:00:00Z], ~U[2022-01-31 23:59:59Z])
+      [%Workingtime{}, ...]
 
   """
-  def get_workingtime!(id), do: Repo.get!(Workingtime, id)
+  def list_workingtimes(user_id, start_time, end_time) do
+    from(w in Workingtime,
+      where: w.user_id == ^user_id and w.start >= ^start_time and w.end <= ^end_time
+    )
+    |> Repo.all()
+  end
 
   @doc """
-  Creates a workingtime.
+  Gets a single workingtime for a specific user.
 
   ## Examples
 
-      iex> create_workingtime(%{field: value})
-      {:ok, %Workingtime{}}
-
-      iex> create_workingtime(%{field: bad_value})
-      {:error, %Ecto.Changeset{}}
+      iex> get_workingtime(1, 123)
+      %Workingtime{}
 
   """
-  def create_workingtime(attrs \\ %{}) do
+  def get_workingtime(user_id, id) do
+    from(w in Workingtime,
+      where: w.user_id == ^user_id and w.id == ^id
+    )
+    |> Repo.one()
+  end
+
+  @doc """
+  Creates a workingtime for a user.
+
+  ## Examples
+
+      iex> create_workingtime(1, %{field: value})
+      {:ok, %Workingtime{}}
+
+  """
+  def create_workingtime(user_id, attrs \\ %{}) do
     %Workingtime{}
-    |> Workingtime.changeset(attrs)
+    |> Workingtime.changeset(Map.put(attrs, "user_id", user_id))
     |> Repo.insert()
   end
 
@@ -254,9 +267,6 @@ defmodule Tpoo.Accounts do
 
       iex> update_workingtime(workingtime, %{field: new_value})
       {:ok, %Workingtime{}}
-
-      iex> update_workingtime(workingtime, %{field: bad_value})
-      {:error, %Ecto.Changeset{}}
 
   """
   def update_workingtime(%Workingtime{} = workingtime, attrs) do
@@ -272,9 +282,6 @@ defmodule Tpoo.Accounts do
 
       iex> delete_workingtime(workingtime)
       {:ok, %Workingtime{}}
-
-      iex> delete_workingtime(workingtime)
-      {:error, %Ecto.Changeset{}}
 
   """
   def delete_workingtime(%Workingtime{} = workingtime) do
