@@ -28,6 +28,15 @@ defmodule TpooWeb.Router do
     post "/users", UserController, :create
     put "/users/:id", UserController, :update
     delete "/users/:id", UserController, :delete
+
+    get "/workingtime/:userID", WorkingTimeController, :index   
+    get "/workingtime/:userID/:id", WorkingTimeController, :show   
+    post "/workingtime/:userID", WorkingTimeController, :create   
+    put "/workingtime/:id", WorkingTimeController, :update   
+    delete "/workingtime/:id", WorkingTimeController, :delete 
+
+    get "/clocks/:userID", ClocksController, :show
+    post "/clocks/:userID", ClocksController, :create  
    end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
