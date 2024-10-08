@@ -2,7 +2,7 @@ defmodule Tpoo.Accounts.Clock do
   use Ecto.Schema
   import Ecto.Changeset
 
-  schema "clocks" do
+  schema "clock" do
     field :status, :boolean, default: false
     field :time, :utc_datetime
     field :user_id, :id

@@ -23,20 +23,21 @@ defmodule TpooWeb.Router do
   # Other scopes may use custom stacks.
   scope "/api", TpooWeb do
     pipe_through :api
+
     get "/users", UserController, :index
     get "/users/:id", UserController, :show
     post "/users", UserController, :create
     put "/users/:id", UserController, :update
     delete "/users/:id", UserController, :delete
 
-    get "/workingtime/:userID", WorkingTimeController, :index   
-    get "/workingtime/:userID/:id", WorkingTimeController, :show   
-    post "/workingtime/:userID", WorkingTimeController, :create   
-    put "/workingtime/:id", WorkingTimeController, :update   
-    delete "/workingtime/:id", WorkingTimeController, :delete 
+    get "/workingtime/:userID", WorkingtimeController, :index
+    get "/workingtime/:userID/:id", WorkingtimeController, :show
+    post "/workingtime/:userID", WorkingtimeController, :create
+    put "/workingtime/:id", WorkingtimeController, :update
+    delete "/workingtime/:id", WorkingtimeController, :delete
 
-    get "/clocks/:userID", ClocksController, :show
-    post "/clocks/:userID", ClocksController, :create  
+    get "/clocks/:userID", ClockController, :show
+    post "/clocks/:userID", ClockController, :create
    end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development

@@ -2,7 +2,7 @@ defmodule Tpoo.Accounts.Workingtime do
   use Ecto.Schema
   import Ecto.Changeset
 
-  schema "workingtimes" do
+  schema "workingtime" do
     field :start, :utc_datetime
     field :end, :utc_datetime
     field :user_id, :id

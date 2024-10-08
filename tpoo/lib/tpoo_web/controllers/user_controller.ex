@@ -16,8 +16,6 @@ defmodule TpooWeb.UserController do
       conn
       |> put_status(:created)
       |> put_resp_header("location", ~p"/api/users/#{user}")
-      |> validate_format(:email, ~r/^[\w.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-]+$/, 
-    message: "l'adresse email n'est pas valide")
       |> render(:show, user: user)
     end
   end
@@ -32,8 +30,6 @@ defmodule TpooWeb.UserController do
 
     with {:ok, %User{} = user} <- Accounts.update_user(user, user_params) do
       render(conn, :show, user: user)
-      |> validate_format(:email, ~r/^[\w.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-]+$/, 
-    message: "l'adresse email n'est pas valide")
     end
   end
 

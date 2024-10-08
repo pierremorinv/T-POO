@@ -15,7 +15,7 @@ defmodule TpooWeb.WorkingtimeController do
     with {:ok, %Workingtime{} = workingtime} <- Accounts.create_workingtime(workingtime_params) do
       conn
       |> put_status(:created)
-      |> put_resp_header("location", ~p"/api/workingtimes/#{workingtime}")
+      |> put_resp_header("location", ~p"/api/workingtime/#{workingtime}")
       |> render(:show, workingtime: workingtime)
     end
   end
