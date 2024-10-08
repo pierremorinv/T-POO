@@ -14,6 +14,8 @@ defmodule Tpoo.User do
     user
     |> cast(attrs, [:username, :email])
     |> validate_required([:username, :email])
-    |> validate_format(:email, ~r/@/, message: "is invalid") # Validation simple     
-    |> unique_constraint(:email)  end
+    |> validate_format(:email, ~r/@/, message: "is invalid") # Expression simplifiée
+    |> unique_constraint(:email)
+  end
 end
+
