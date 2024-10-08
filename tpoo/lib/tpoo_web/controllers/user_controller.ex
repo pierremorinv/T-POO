@@ -12,11 +12,17 @@ defmodule TpooWeb.UserController do
   end
 
   def create(conn, user_params) do
-    with {:ok, %User{} = user} <- Accounts.create_user(user_params) do
+    if valid_email?(user_params["email"]) do
+      with {:ok, %User{} = user} <- Accounts.create_user(user_params) do
+        conn
+        |> put_status(:created)
+        |> put_resp_header("location", ~p"/api/users/#{user.id}")
+        |> render(:show, user: user)
+      end
+    else
       conn
-      |> put_status(:created)
-      |> put_resp_header("location", ~p"/api/users/#{user.id}")
-      |> render(:show, user: user)
+      |> put_status(:bad_request)
+      |> json(%{error: "Invalid email format"})
     end
   end
 
@@ -26,10 +32,16 @@ defmodule TpooWeb.UserController do
   end
 
   def update(conn, %{"id" => id, "user" => user_params}) do
-    user = Accounts.get_user!(id)
+    if valid_email?(user_params["email"]) do
+      user = Accounts.get_user!(id)
 
-    with {:ok, %User{} = user} <- Accounts.update_user(user, user_params) do
-      render(conn, :show, user: user)
+      with {:ok, %User{} = user} <- Accounts.update_user(user, user_params) do
+        render(conn, :show, user: user)
+      end
+    else
+      conn
+      |> put_status(:bad_request)
+      |> json(%{error: "Invalid email format"})
     end
   end
 
@@ -39,5 +51,9 @@ defmodule TpooWeb.UserController do
     with {:ok, %User{}} <- Accounts.delete_user(user) do
       send_resp(conn, :no_content, "")
     end
+  end
+
+  defp valid_email?(email) do
+    Regex.match?(~r/^[\w._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,4}$/, email)
   end
 end
