@@ -31,7 +31,7 @@ defmodule TpooWeb.UserController do
     render(conn, :show, user: user)
   end
 
-  def update(conn, %{"id" => id, "user" => user_params}) do
+  def update(conn, %{"id" => id} = user_params) do
     if valid_email?(user_params["email"]) do
       user = Accounts.get_user!(id)
 
