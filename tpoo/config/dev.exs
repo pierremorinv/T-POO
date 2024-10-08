@@ -23,7 +23,7 @@ config :tpoo, TpooWeb.Endpoint,
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
-  secret_key_base: "k234xVVWOUdTBF5v0hRVX97jY9GAwV+/0Tkm+AjXx88shKuQa1GK+t92X0TiKNLP",
+  secret_key_base: "2QAU/qaVAsMoIln5X5ke3OnoJJ9mPmBL1KFw+hMdCFpJ8QZ1tcVNUbSxAhGkEvf4",
   watchers: [
     esbuild: {Esbuild, :install_and_run, [:tpoo, ~w(--sourcemap=inline --watch)]},
     tailwind: {Tailwind, :install_and_run, [:tpoo, ~w(--watch)]}

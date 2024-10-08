@@ -7,7 +7,7 @@ defmodule TpooWeb.Endpoint do
   @session_options [
     store: :cookie,
     key: "_tpoo_key",
-    signing_salt: "abujV6+k",
+    signing_salt: "yKHGAF1r",
     same_site: "Lax"
   ]
 

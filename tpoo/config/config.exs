@@ -20,7 +20,7 @@ config :tpoo, TpooWeb.Endpoint,
     layout: false
   ],
   pubsub_server: Tpoo.PubSub,
-  live_view: [signing_salt: "dJMGRJzY"]
+  live_view: [signing_salt: "uHDRkiew"]
 
 # Configures the mailer
 #

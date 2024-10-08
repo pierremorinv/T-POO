@@ -17,7 +17,7 @@ config :tpoo, Tpoo.Repo,
 # you can enable the server option below.
 config :tpoo, TpooWeb.Endpoint,
   http: [ip: {127, 0, 0, 1}, port: 4002],
-  secret_key_base: "E+rDdo96SC3VgrVpLXZEF/TN65js5oodVgHFQkX59TNa6A6RDQNSz/3xgJoH1Hbj",
+  secret_key_base: "ab7TPiHzTXyawthOG0DAI68ULbQAJpCvDAik9AVEjbdmOVs62DOPnKgeMlcsEH9w",
   server: false
 
 # In test we don't send emails
