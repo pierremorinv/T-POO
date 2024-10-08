@@ -21,9 +21,14 @@ defmodule TpooWeb.Router do
   end
 
   # Other scopes may use custom stacks.
-  # scope "/api", TpooWeb do
-  #   pipe_through :api
-  # end
+  scope "/api", TpooWeb do
+    pipe_through :api
+    get "/users", UserController, :index
+    get "/users/:id", UserController, :show
+    post "/users", UserController, :create
+    put "/users/:id", UserController, :update
+    delete "/users/:id", UserController, :delete
+   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:tpoo, :dev_routes) do
