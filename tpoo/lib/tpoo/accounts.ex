@@ -228,7 +228,12 @@ defmodule Tpoo.Accounts do
     )
     |> Repo.all()
   end
-
+  def list_workingtimes(user_id) do
+    from(w in Workingtime,
+      where: w.user_id == ^user_id
+    )
+    |> Repo.all()
+  end
   @doc """
   Gets a single workingtime for a specific user.
 
