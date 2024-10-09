@@ -1,22 +1,39 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { getWorkingTimes } from '../repository/WorkingTimeRepository' // Importer la fonction getWorkingTimes
+import {
+  getWorkingTimes,
+  deleteWorkingTime,
+  updateWorkingTime
+} from '../repository/WorkingTimeRepository'
 
 const userId = ref(5)
 const workingTimes = ref([])
+
+const fetchWorkingTimes = async () => {
+  try {
+    workingTimes.value = await getWorkingTimes(userId.value)
+    console.log(workingTimes.value)
+  } catch (error) {
+    console.error('Failed to fetch working times:', error)
+  }
+}
+
+const handleDelete = async (workingTimeId) => {
+  try {
+    await deleteWorkingTime(userId.value, workingTimeId)
+    workingTimes.value = workingTimes.value.filter((wt) => wt.id !== workingTimeId)
+  } catch (error) {
+    console.error('Failed to delete working time:', error)
+  }
+}
 
 onMounted(async () => {
   const route = useRoute()
   if (route.params.userID) {
     userId.value = route.params.userID
   }
-  try {
-    workingTimes.value = await getWorkingTimes(userId.value) // Utiliser la fonction importée
-    console.log(workingTimes.value)
-  } catch (error) {
-    console.error('Failed to fetch working times:', error)
-  }
+  await fetchWorkingTimes()
 })
 </script>
 
@@ -30,6 +47,7 @@ onMounted(async () => {
           <th>Start</th>
           <th>End</th>
           <th>User ID</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -38,6 +56,10 @@ onMounted(async () => {
           <td>{{ workingTime.start }}</td>
           <td>{{ workingTime.end }}</td>
           <td>{{ workingTime.user_id }}</td>
+          <td>
+            <button @click="updateWorkingTime(workingTime.user_id, workingTime.id)">Edit</button>
+            <button @click="handleDelete(workingTime.id)">Delete</button>
+          </td>
         </tr>
       </tbody>
     </table>
