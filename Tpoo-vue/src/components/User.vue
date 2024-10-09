@@ -41,12 +41,33 @@ async function fetchUsers() {
   }
 }
 
-function create() {
+async function create() {
   if (hasValidInput()) {
-    const fullName = `${last.value}, ${first.value}`
-    if (!names.includes(fullName)) {
-      names.push(fullName)
-      first.value = last.value = ''
+    const userData = {
+      username: first.value,
+      email: last.value
+    };
+
+    try {
+      const response = await fetch('http://localhost:4000/api/users', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(userData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Erreur lors de la création de l\'utilisateur');
+      }
+
+      // Réinitialise les champs d'entrée
+      first.value = last.value = '';
+
+      // Récupère la liste mise à jour des utilisateurs
+      await fetchUsers();
+    } catch (error) {
+      console.error('Erreur :', error);
     }
   }
 }
