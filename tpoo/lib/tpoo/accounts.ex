@@ -305,4 +305,14 @@ defmodule Tpoo.Accounts do
   def change_workingtime(%Workingtime{} = workingtime, attrs \\ %{}) do
     Workingtime.changeset(workingtime, attrs)
   end
+
+  @doc """
+  Retourne les 'clocks' d'un user
+  """
+  def get_clocks_by_user_id(user_id) do
+    from(c in Clock, where: c.user_id == ^user_id)
+    |> Repo.all()
+  end
+
+
 end
