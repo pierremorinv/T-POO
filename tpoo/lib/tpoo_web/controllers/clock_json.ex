@@ -12,7 +12,11 @@ defmodule TpooWeb.ClockJSON do
   Renders a single clock.
   """
   def show(%{clock: clock}) do
-    %{data: data(clock)}
+    %{
+      id: clock.id,
+      time: clock.time,
+      status: clock.status
+    }
   end
 
   defp data(%Clock{} = clock) do

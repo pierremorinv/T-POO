@@ -11,9 +11,12 @@ defmodule TpooWeb.ClockController do
     render(conn, :index, clocks: clocks)
   end
 
-  def create(conn, %{"clock" => clock_params}) do
+  def create(conn, clock_params) do
 
-    with {:ok, %Clock{} = clock} <- Accounts.create_clock(clock_params) do
+    current_time         = DateTime.utc_now()
+    updated_clock_params = Map.put(clock_params, "time", current_time)
+
+    with {:ok, %Clock{} = clock} <- Accounts.create_clock(updated_clock_params) do
       conn
       |> put_status(:created)
       |> put_resp_header("location", ~p"/api/clocks/#{clock.id}")
@@ -21,26 +24,16 @@ defmodule TpooWeb.ClockController do
     end
   end
 
-  def show(conn, %{"userID" => user_id}) do
-    # Convert the user_id to an integer, if necessary
-    case Integer.parse(user_id) do
-      {user_id, _} ->
-        # Fetch all clocks associated with the user
-        clocks = Accounts.get_clocks_by_user_id(user_id)
+  def show(conn, %{"user_id" => user_id}) do
+    clock = Accounts.get_clocks_by_user_id(user_id)
 
-        case clocks do
-          [] ->
-            conn
-            |> put_status(:not_found)
-            |> json(%{error: "No clocks found for user"})
-          _ ->
-            render(conn, "show.json", clocks: clocks)
-        end
-
-      :error ->
+    case clock do
+      [] ->
         conn
-        |> put_status(:bad_request)
-        |> json(%{error: "Invalid userID"})
+        |> put_status(:not_found)
+        |> json(%{error: "No clocks found for this user"})
+      _ ->
+        render(conn, "show.json", clock: clock)
     end
   end
 

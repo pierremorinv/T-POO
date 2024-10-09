@@ -309,5 +309,4 @@ defmodule Tpoo.Accounts do
     |> Repo.all()
   end
 
-
 end
