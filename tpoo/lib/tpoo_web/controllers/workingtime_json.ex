@@ -15,11 +15,19 @@ defmodule TpooWeb.WorkingtimeJSON do
     %{data: data(workingtime)}
   end
 
+  @doc """
+  Renders a single workingtime after creation.
+  """
+  def create(%{workingtime: workingtime}) do
+    %{data: data(workingtime)}
+  end
+
   defp data(%Workingtime{} = workingtime) do
     %{
       id: workingtime.id,
       start: workingtime.start,
-      end: workingtime.end
+      end: workingtime.end,
+      user_id: workingtime.user_id
     }
   end
 end

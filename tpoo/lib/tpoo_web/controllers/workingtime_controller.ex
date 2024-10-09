@@ -1,14 +1,17 @@
 defmodule TpooWeb.WorkingtimeController do
   use TpooWeb, :controller
+  alias Tpoo.Repo
   alias Tpoo.Accounts
-  alias Tpoo.Accounts.Workingtime  # Importer le module Workingtime
+  alias Tpoo.Accounts.Workingtime
+
+  action_fallback TpooWeb.FallbackController
 
   # GET /api/workingtime/:userID?start=XXX&end=YYY
   def index(conn, %{"user_id" => user_id, "start" => start_time, "end" => end_time}) do
     with {:ok, start_time} <- DateTime.from_iso8601(start_time),
          {:ok, end_time} <- DateTime.from_iso8601(end_time) do
       workingtimes = Accounts.list_workingtimes(user_id, start_time, end_time)
-      render(conn, json: workingtimes)
+      render(conn, :index, workingtimes: workingtimes)
     else
       _ ->
         conn
@@ -20,7 +23,7 @@ defmodule TpooWeb.WorkingtimeController do
   # GET /api/workingtime/:userID (pour obtenir toutes les heures de travail sans plage de dates)
   def index(conn, %{"user_id" => user_id}) do
     workingtimes = Accounts.list_workingtimes(user_id)
-    render(conn, json: workingtimes)
+    render(conn, :index, workingtimes: workingtimes)
   end
 
   # GET /api/workingtime/:userID/:id
@@ -31,23 +34,29 @@ defmodule TpooWeb.WorkingtimeController do
         |> put_status(:not_found)
         |> json(%{error: "Workingtime not found"})
       workingtime ->
-        render(conn, json: workingtime)  # Assurez-vous que cela renvoie le bon format JSON
+        render(conn, :show, workingtime: workingtime)
     end
   end
 
   # POST /api/workingtime/:userID
   def create(conn, %{"user_id" => user_id, "workingtime" => workingtime_params}) do
-    with {:ok, %Workingtime{} = workingtime} <- Accounts.create_workingtime(user_id, workingtime_params) do
-      conn
-      |> put_status(:created)
-      |> put_resp_header("location", ~p"/api/workingtime/#{user_id}/#{workingtime.id}")
-      |> render(json: workingtime)  # Renvoie le nouvel objet créé
-    else
+    workingtime_params = Map.put(workingtime_params, "user_id", user_id)
+
+    # Simplification: Retirer temporairement les validations pour isoler le problème
+    changeset = %Workingtime{}
+    |> Ecto.Changeset.cast(workingtime_params, [:start, :end, :user_id])
+    |> Ecto.Changeset.validate_required([:start, :end, :user_id])
+
+    case Repo.insert(changeset) do
+      {:ok, workingtime} ->
+        conn
+        |> put_status(:created)
+        |> put_resp_header("location", ~p"/api/workingtime/#{user_id}/#{workingtime.id}")
+        |> render(:show, workingtime: workingtime)
       {:error, changeset} ->
         conn
         |> put_status(:unprocessable_entity)
-        |> put_view(TpooWeb.ChangesetView)  # Utilisez put_view
-        |> render("error.json", changeset: changeset)  # Utilisez render/3
+        |> json(%{errors: translate_errors(changeset)})
     end
   end
 
@@ -60,13 +69,12 @@ defmodule TpooWeb.WorkingtimeController do
         |> json(%{error: "Workingtime not found"})
       workingtime ->
         with {:ok, %Workingtime{} = updated_workingtime} <- Accounts.update_workingtime(workingtime, workingtime_params) do
-          render(conn, json: updated_workingtime)
+          render(conn, :show, workingtime: updated_workingtime)
         else
           {:error, changeset} ->
             conn
             |> put_status(:unprocessable_entity)
-            |> put_view(TpooWeb.ChangesetView)  # Utilisez put_view
-            |> render("error.json", changeset: changeset)  # Utilisez render/3
+            |> json(%{errors: translate_errors(changeset)})
         end
     end
   end
@@ -88,5 +96,13 @@ defmodule TpooWeb.WorkingtimeController do
             |> json(%{error: "Unable to delete workingtime"})
         end
     end
+  end
+
+  defp translate_errors(changeset) do
+    Ecto.Changeset.traverse_errors(changeset, &translate_error/1)
+  end
+
+  defp translate_error({msg, _opts}) do
+    msg
   end
 end

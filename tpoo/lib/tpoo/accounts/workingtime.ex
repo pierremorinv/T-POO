@@ -15,7 +15,7 @@ defmodule Tpoo.Accounts.Workingtime do
     workingtime
     |> cast(attrs, [:start, :end, :user_id])  # Ajout de :user_id dans le cast
     |> validate_required([:start, :end, :user_id])  # Validation de la présence de user_id
-    |> validate_change(:end, fn _, end_time ->  # Validation de l'heure de fin
+    |> validate_change(:end, fn :end, end_time ->  # Validation de l'heure de fin
       case workingtime.start do
         nil -> []
         start_time ->
