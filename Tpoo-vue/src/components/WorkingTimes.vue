@@ -1,30 +1,22 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { getWorkingTimes } from '../repository/WorkingTimeRepository' // Importer la fonction getWorkingTimes
 
-// Définir les données réactives avec un userId par défaut de 5
 const userId = ref(5)
 const workingTimes = ref([])
 
-// Méthode pour récupérer les données depuis l'API
-const getWorkingTimes = async () => {
-  try {
-    const response = await fetch(`http://localhost:4000/api/workingtime/${userId.value}`)
-    const data = await response.json()
-    workingTimes.value = data.data // Mettre à jour le tableau avec les données récupérées
-    console.log(data.data)
-  } catch (error) {
-    console.error('There was a problem with the fetch operation:', error)
-  }
-}
-
-// Utiliser le hook `onMounted` pour récupérer les données lorsque le composant est monté
-onMounted(() => {
+onMounted(async () => {
   const route = useRoute()
   if (route.params.userID) {
     userId.value = route.params.userID
   }
-  getWorkingTimes()
+  try {
+    workingTimes.value = await getWorkingTimes(userId.value) // Utiliser la fonction importée
+    console.log(workingTimes.value)
+  } catch (error) {
+    console.error('Failed to fetch working times:', error)
+  }
 })
 </script>
 
@@ -61,8 +53,8 @@ h1 {
   text-align: center;
 }
 table {
-  width: calc(100% - 20px); /* Réduire la largeur de la table pour inclure la marge */
-  margin: 10px; /* Ajouter une marge de 10px autour de la table */
+  width: calc(100% - 20px);
+  margin: 10px;
   text-align: center;
   border-collapse: collapse;
   border: 1px solid black;
