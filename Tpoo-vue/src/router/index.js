@@ -18,6 +18,11 @@ const router = createRouter({
       path: '/user',
       name: 'user',
       component: () => import('../components/User.vue')
+    },
+    {
+      path: '/workingTime/',
+      name: 'workingTime',
+      component: () => import('../components/WorkingTime.vue')
     }
   ]
 })
