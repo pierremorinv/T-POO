@@ -12,10 +12,18 @@ defmodule TpooWeb.ClockJSON do
   Renders a single clock.
   """
   def show(%{clock: clock}) do
+    %{data: data(clock)}
+  end
+
+  def show_clocks(%{clocks: clocks}) do
     %{
-      id: clock.id,
-      time: clock.time,
-      status: clock.status
+      clocks: Enum.map(clocks, fn clock ->
+        %{
+          id: clock.id,
+          time: clock.time,
+          status: clock.status
+        }
+      end)
     }
   end
 

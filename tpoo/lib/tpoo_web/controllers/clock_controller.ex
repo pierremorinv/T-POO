@@ -25,15 +25,15 @@ defmodule TpooWeb.ClockController do
   end
 
   def show(conn, %{"user_id" => user_id}) do
-    clock = Accounts.get_clocks_by_user_id(user_id)
+    clocks = Accounts.get_clocks_by_user_id(user_id)
 
-    case clock do
+    case clocks do
       [] ->
         conn
         |> put_status(:not_found)
         |> json(%{error: "No clocks found for this user"})
       _ ->
-        render(conn, "show.json", clock: clock)
+        render(conn, "show_clocks.json", clocks: clocks)
     end
   end
 

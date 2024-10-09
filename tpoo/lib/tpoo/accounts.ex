@@ -310,8 +310,7 @@ defmodule Tpoo.Accounts do
   Retourne les 'clocks' d'un user
   """
   def get_clocks_by_user_id(user_id) do
-    from(c in Clock, where: c.user_id == ^user_id)
-    |> Repo.all()
+    Repo.all(from c in Clock, where: c.user_id == ^user_id)
   end
 
 end
