@@ -1,7 +1,7 @@
 <script setup>
-import { ref, reactive, computed, watch } from 'vue'
+import { ref, reactive, computed, watch, onMounted } from 'vue'
 
-const names = reactive(['Emil, Hans', 'Mustermann, Max', 'Tisch, Roman'])
+const names = reactive([])
 const selected = ref('')
 const prefix = ref('')
 const first = ref('')
@@ -16,6 +16,30 @@ const filteredNames = computed(() =>
 watch(selected, (name) => {
   ;[last.value, first.value] = name.split(', ')
 })
+
+
+async function fetchUsers() {
+  try {
+    const response = await fetch('http://localhost:4000/api/users');
+    console.log(response);  // Vérifie la réponse du serveur
+    if (!response.ok) {
+      throw new Error('Erreur lors de la récupération des utilisateurs');
+    }
+    
+    const data = await response.json();
+    console.log(data);  // Vérifie la structure de data
+
+    // Vérifie si data contient un tableau d'utilisateurs
+    if (data.data && Array.isArray(data.data)) {
+      // Met à jour le tableau names avec les utilisateurs récupérés
+      names.splice(0, names.length, ...data.data.map(user => `${user.username}, ${user.email}`));
+    } else {
+      console.error('Les données reçues ne sont pas au format attendu :', data);
+    }
+  } catch (error) {
+    console.error('Erreur :', error);
+  }
+}
 
 function create() {
   if (hasValidInput()) {
@@ -45,6 +69,10 @@ function del() {
 function hasValidInput() {
   return first.value.trim() && last.value.trim()
 }
+
+onMounted(() => {
+  fetchUsers()
+})
 </script>
 
 <template>
@@ -55,8 +83,8 @@ function hasValidInput() {
     <option v-for="name in filteredNames" :key="name">{{ name }}</option>
   </select>
 
-  <label>Prénom : <input v-model="first"></label>
-  <label>Nom : <input v-model="last"></label>
+  <label>Username : <input v-model="first"></label>
+  <label>email : <input v-model="last"></label>
 
   <div class="buttons">
     <button @click="create">Créer</button>
