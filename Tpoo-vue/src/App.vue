@@ -9,7 +9,7 @@ import { RouterLink, RouterView } from 'vue-router'
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/about">About</RouterLink>
         <RouterLink to="/user">user</RouterLink>
-        <RouterLink to="/workingTime">WorkingTime</RouterLink>
+        <RouterLink to="/workingTimes">WorkingTimes</RouterLink>
       </nav>
     </div>
   </header>
