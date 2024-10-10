@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { BButton, BModal, BTable, BFormInput } from 'bootstrap-vue-3'
+import { BButton, BModal, BTable, BFormInput } from 'bootstrap-vue-next'
 import {
   getWorkingTimes,
   deleteWorkingTime,
@@ -120,7 +120,6 @@ onMounted(async () => {
   await fetchWorkingTimes()
 })
 </script>
-
 <template>
   <div class="container">
     <h1>Working Times</h1>
@@ -142,6 +141,7 @@ onMounted(async () => {
         v-model="newWorkingTime.start"
         type="datetime-local"
         placeholder="Start Date"
+        class="mb-2"
       ></b-form-input>
       <b-form-input
         v-model="newWorkingTime.end"
