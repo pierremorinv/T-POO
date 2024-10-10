@@ -28,9 +28,9 @@ export const getAWorkingTime = async (userId, workingTimeId) => {
   }
 }
 
-export const addWorkingTime = async (workingTime) => {
+export const addWorkingTime = async (workingTime, userId) => {
   try {
-    const response = await fetch(`${path}`, {
+    const response = await fetch(`${path}/${userId}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
@@ -73,7 +73,7 @@ export const updateWorkingTime = async (userId, workingTimeId, updatedData) => {
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify(updatedData)
+      body: JSON.stringify({ workingtime: updatedData })
     })
     if (!response.ok) {
       throw new Error('Network response was not ok')
