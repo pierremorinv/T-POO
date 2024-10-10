@@ -7,7 +7,7 @@ export const getWorkingTimes = async (userId) => {
       throw new Error('Network response was not ok')
     }
     const data = await response.json()
-    return data.data // Retourner les données récupérées
+    return data.data
   } catch (error) {
     console.error('There was a problem with the fetch operation:', error)
     throw error
@@ -21,7 +21,7 @@ export const getAWorkingTime = async (userId, workingTimeId) => {
       throw new Error('Network response was not ok')
     }
     const data = await response.json()
-    return data.data // Retourner les données récupérées
+    return data.data
   } catch (error) {
     console.error('There was a problem with the fetch operation:', error)
     throw error
@@ -41,7 +41,7 @@ export const addWorkingTime = async (workingTime) => {
       throw new Error('Network response was not ok')
     }
     const data = await response.json()
-    return data.data // Retourner les données récupérées
+    return data.data
   } catch (error) {
     console.error('There was a problem with the fetch operation:', error)
     throw error
@@ -56,8 +56,10 @@ export const deleteWorkingTime = async (userId, workingTimeId) => {
     if (!response.ok) {
       throw new Error('Network response was not ok')
     }
-    const data = await response.json()
-    return data.data // Retourner les données récupérées
+
+    const text = await response.text()
+    const data = text ? JSON.parse(text) : null
+    return data ? data.data : null
   } catch (error) {
     console.error('There was a problem with the fetch operation:', error)
     throw error
@@ -77,7 +79,7 @@ export const updateWorkingTime = async (userId, workingTimeId, updatedData) => {
       throw new Error('Network response was not ok')
     }
     const data = await response.json()
-    return data.data // Retourner les données récupérées
+    return data.data
   } catch (error) {
     console.error('There was a problem with the fetch operation:', error)
     throw error
