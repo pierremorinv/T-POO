@@ -1,5 +1,6 @@
 defmodule TpooWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :tpoo
+  plug CORSPlug, origin: ["http://localhost:5173"]
 
   plug CORSPlug, origin: ["http://localhost:5173"]
 

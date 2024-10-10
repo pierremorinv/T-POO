@@ -1,4 +1,5 @@
 <script setup>
+
 import { ref, reactive, computed, watch, onMounted } from 'vue';
 import { fetchUserById, fetchUsers, createUser, deleteUser, updateUser } from '../repository/UserRepository';
 
@@ -53,6 +54,7 @@ function openModal(user) {
   last.value = user.email;
   showModal.value = true; // Afficher la modale
 }
+
 
 // Fermer la modale
 function closeModal() {
@@ -125,6 +127,7 @@ onMounted(async () => {
           <button class="delete" @click="closeModal">Annuler</button>
         </div>
       </div>
+
     </div>
   </div>
 </template>

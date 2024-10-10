@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import ChartManager from '@/components/ChartManager.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -18,6 +19,16 @@ const router = createRouter({
       path: '/user',
       name: 'user',
       component: () => import('../components/User.vue')
+    },
+    {
+      path: '/chartManager',
+      name: 'ChartManager',
+      component: ChartManager
+    },
+    {
+      path: '/workingTimes/',
+      name: 'workingTimes',
+      component: () => import('../components/WorkingTimes.vue')
     }
   ]
 })
