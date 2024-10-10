@@ -9,7 +9,7 @@ import {
   addWorkingTime
 } from '../repository/WorkingTimeRepository'
 
-const userId = ref(5)
+const userId = ref(3)
 const workingTimes = ref([])
 const isCreateModalVisible = ref(false)
 const isEditModalVisible = ref(false)
