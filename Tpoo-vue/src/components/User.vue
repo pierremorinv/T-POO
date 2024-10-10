@@ -8,9 +8,7 @@ const first = ref('')
 const last = ref('')
 
 const filteredNames = computed(() =>
-  names.filter((n) =>
-    n.toLowerCase().startsWith(prefix.value.toLowerCase())
-  )
+  names.filter((n) => n.toLowerCase().startsWith(prefix.value.toLowerCase()))
 )
 
 watch(selected, (name) => {
@@ -48,21 +46,22 @@ function hasValidInput() {
 </script>
 
 <template>
-    <div class="User">
-  <div><input v-model="prefix" placeholder="Filter prefix"></div>
+  <div class="User">
+    <div><input v-model="prefix" placeholder="Filter prefix" /></div>
 
-  <select size="5" v-model="selected">
-    <option v-for="name in filteredNames" :key="name">{{ name }}</option>
-  </select>
+    <select size="5" v-model="selected">
+      <option v-for="name in filteredNames" :key="name">{{ name }}</option>
+    </select>
 
-  <label>Prénom : <input v-model="first"></label>
-  <label>Nom : <input v-model="last"></label>
+    <label>Prénom : <input v-model="first" /></label>
+    <label>Nom : <input v-model="last" /></label>
 
-  <div class="buttons">
-    <button @click="create">Créer</button>
-    <button @click="update">Mettre à jour</button>
-    <button @click="del">Supprimer</button>
-  </div></div>
+    <div class="buttons">
+      <button @click="create">Créer</button>
+      <button @click="update">Mettre à jour</button>
+      <button @click="del">Supprimer</button>
+    </div>
+  </div>
 </template>
 
 <style>

@@ -24,6 +24,11 @@ const router = createRouter({
       path: '/chartManager',
       name: 'ChartManager',
       component: ChartManager
+    },
+    {
+      path: '/workingTimes/',
+      name: 'workingTimes',
+      component: () => import('../components/WorkingTimes.vue')
     }
   ]
 })
