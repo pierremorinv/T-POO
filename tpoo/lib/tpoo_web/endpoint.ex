@@ -1,5 +1,8 @@
 defmodule TpooWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :tpoo
+  plug CORSPlug, origin: ["http://localhost:5173"]
+
+  plug CORSPlug, origin: ["http://localhost:5173"]
 
   plug CORSPlug, origin: ["http://localhost:5173"]
 
@@ -12,6 +15,7 @@ defmodule TpooWeb.Endpoint do
     signing_salt: "yKHGAF1r",
     same_site: "Lax"
   ]
+
 
   socket "/live", Phoenix.LiveView.Socket,
     websocket: [connect_info: [session: @session_options]],
