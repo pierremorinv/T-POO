@@ -29,7 +29,14 @@ const router = createRouter({
       path: '/workingTimes/',
       name: 'workingTimes',
       component: () => import('../components/WorkingTimes.vue')
+    },
+    /**
+     {
+      path: 'clock/:userid',
+      name: 'clock',
+      component: () => import('../components/ClockManager.vue')
     }
+     */
   ]
 })
 
