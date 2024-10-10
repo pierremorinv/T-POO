@@ -3,30 +3,21 @@ import { ref, reactive, computed, watch, onMounted } from 'vue';
 import { fetchUserById, fetchUsers, createUser, deleteUser, updateUser } from '../repository/UserRepository';
 
 const users = reactive([]);
-const selected = ref(null);
+const selectedUserId = ref(null);
 const prefix = ref('');
 const first = ref('');
 const last = ref('');
-const userId = ref('');
 const connectedUser = ref({});
+const showModal = ref(false); // État pour afficher/masquer la modale
 
+// Filtrage des utilisateurs
 const filteredUsers = computed(() =>
   users.filter((user) =>
     user.username.toLowerCase().startsWith(prefix.value.toLowerCase())
   )
 );
 
-watch(selected, (name) => {
-  if (name) {
-    const [username, email] = name.split(', ');
-    first.value = username;
-    last.value = email;
-
-    const user = users.find(user => `${user.username}, ${user.email}` === name);
-    userId.value = user ? user.id : '';
-  }
-});
-
+// Chargement des utilisateurs
 async function loadUsers() {
   const userData = await fetchUsers();
   if (userData && Array.isArray(userData)) {
@@ -38,6 +29,7 @@ async function loadUsers() {
   }
 }
 
+// Création d'un nouvel utilisateur
 async function create() {
   if (first.value && last.value) {
     await createUser({ username: first.value, email: last.value });
@@ -46,23 +38,40 @@ async function create() {
   }
 }
 
-async function del() {
-  if (userId.value) {
-    await deleteUser(userId.value);
-    selected.value = null;
+// Suppression d'un utilisateur
+async function del(userId) {
+  if (userId) {
+    await deleteUser(userId);
     await loadUsers();
   }
 }
 
+// Ouvrir la modale pour modifier l'utilisateur
+function openModal(user) {
+  selectedUserId.value = user.id;
+  first.value = user.username;
+  last.value = user.email;
+  showModal.value = true; // Afficher la modale
+}
+
+// Fermer la modale
+function closeModal() {
+  showModal.value = false;
+  selectedUserId.value = null; // Réinitialiser l'utilisateur sélectionné
+  first.value = '';
+  last.value = '';
+}
+
+// Mise à jour d'un utilisateur
 async function update() {
-  if (userId.value && first.value && last.value) {
-    await updateUser(userId.value, { username: first.value, email: last.value });
-    first.value = last.value = '';
-    selected.value = null;
+  if (selectedUserId.value && first.value && last.value) {
+    await updateUser(selectedUserId.value, { username: first.value, email: last.value });
+    closeModal(); // Fermer la modale après mise à jour
     await loadUsers();
   }
 }
 
+// Chargement des utilisateurs au montage du composant
 onMounted(async () => {
   await loadUsers();
   const loggedInUserId = '3'; 
@@ -70,30 +79,52 @@ onMounted(async () => {
 });
 </script>
 
-
 <template>
   <div class="User">
+    <div><input v-model="prefix" placeholder="recherche"></div>
 
-    <div v-if="connectedUser && connectedUser.username" class="user-info">
-      <h2>Utilisateur connecté</h2>
-      <p class="user-detail"><strong>Nom d'utilisateur :</strong> <span class="info-box">{{ connectedUser.username }}</span></p>
-      <p class="user-detail"><strong>Email :</strong> <span class="info-box">{{ connectedUser.email }}</span></p>
+    <!-- Tableau pour afficher les utilisateurs -->
+    <table>
+      <thead>
+        <tr>
+          <th>Nom d'utilisateur</th>
+          <th>Email</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="user in filteredUsers" :key="user.id">
+          <td>{{ user.username }}</td>
+          <td>{{ user.email }}</td>
+          <td>
+            <button class="edit" @click="openModal(user)">Modifier</button>
+            <button class="delete" @click="() => { del(user.id); }">Supprimer</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div>
+      <label>Créer un utilisateur : </label>
+      <label>Nom d'utilisateur : <input v-model="first" placeholder="Nom d'utilisateur"></label>
+      <label>Email : <input v-model="last" placeholder="Email"></label>
     </div>
-
-    <div><input v-model="prefix" placeholder="Filter prefix"></div>
-
-    <select size="5" v-model="selected">
-      <option v-for="user in filteredUsers" :key="user.id">{{ user.username }}, {{ user.email }}</option>
-    </select>
-
-    <label>Username : <input v-model="first"></label>
-    <label>Email : <input v-model="last"></label>
-    <label>ID : <input v-model="userId" disabled></label> 
 
     <div class="buttons">
       <button @click="create">Créer</button>
-      <button @click="update">Mettre à jour</button>
-      <button @click="del">Supprimer</button>
+    </div>
+
+    <!-- Modale pour modifier l'utilisateur -->
+    <div v-if="showModal" class="modal-overlay">
+      <div class="modal">
+        <h3>Modifier l'utilisateur</h3>
+        <label>Nom d'utilisateur : <input v-model="first" placeholder="Nom d'utilisateur"></label>
+        <label>Email : <input v-model="last" placeholder="Email"></label>
+        <div class="modal-buttons">
+          <button class="edit" @click="update">Confirmer</button>
+          <button class="delete" @click="closeModal">Annuler</button>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -102,24 +133,25 @@ onMounted(async () => {
 * {
   font-size: inherit;
 }
-user-info {
-  margin-bottom: 20px;
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
 }
 
-/* Les détails de l'utilisateur seront dans des petits rectangles blancs */
-user-detail {
-  margin-bottom: 10px;
+th, td {
+  border: 1px solid #ffffff;
+  padding: 8px;
+  text-align: left;
 }
 
-/* Le style pour les rectangles blancs */
-info-box {
-  display: inline-block;
-  background-color: white;
-  color: black;
-  padding: 5px 10px;
-  border-radius: 5px;
-  font-weight: bold;
-  margin-left: 10px;
+th {
+  background-color: #2d5531;
+}
+
+button {
+  margin-right: 5px;
 }
 
 input {
@@ -127,17 +159,58 @@ input {
   margin-bottom: 10px;
 }
 
-select {
-  float: left;
-  margin: 0 1em 1em 0;
-  width: 14em;
+/* Styles pour la modale */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
-.buttons {
-  clear: both;
+.modal {
+  background: rgb(50, 48, 48);
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-button + button {
-  margin-left: 5px;
+.modal-buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+button {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px; 
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+
+button.edit {
+  background-color: #2d5531; 
+  color: white;
+}
+
+button.edit:hover {
+  background-color: rgb(27, 100, 42); 
+}
+
+
+button.delete {
+  background-color: #dc3545; 
+  color: white;
+}
+
+button.delete:hover {
+  background-color: #c82333; 
 }
 </style>
