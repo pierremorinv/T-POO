@@ -14,7 +14,10 @@
     "axios": "^1.7.7",
     "bootstrap": "^5.3.3",
     "bootstrap-vue-3": "^0.5.1",
+<<<<<<< Updated upstream
     "bootstrap-vue-next": "^0.24.23",
+=======
+>>>>>>> Stashed changes
     "chart.js": "^4.4.4",
     "pinia": "^2.1.7",
     "vue": "^3.4.29",
