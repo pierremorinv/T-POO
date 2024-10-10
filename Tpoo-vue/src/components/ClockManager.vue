@@ -6,8 +6,9 @@ export default {
     return {
       currentTime: this.getCurrentTime(), // Heure actuelle
       startDateTime: null, // Vérifie si on est dans une période de travail
-      clockedIn: false, // Statut de pointage
+      clockIn: false, // Statut de pointage
       logs: [], // Historique des pointages
+      statut: [], // Statut
       clocks: [], // Données
       message: '', // Message d'information
       error: null // Message d'erreur
@@ -21,45 +22,40 @@ export default {
     getCurrentDateTime() {
       const current = new Date();
       const date = current.getFullYear()+'-'+(current.getMonth()+1)+'-'+current.getDate();
-      const time = current.getHours() + ":" + current.getMinutes() + ":" + current.getSeconds();
+      const time = current.getHours().toString().padStart(2, '0') + ":" + current.getMinutes().toString().padStart(2, '0') + ":" + current.getSeconds().toString().padStart(2, '0');
       return date + ' ' + time;
     },
-    async clockIn() {
+    async clock() {
       const userId = this.$route.params.userid;
-
       const time = this.getCurrentTime();
       const datetime = this.getCurrentDateTime();
       const clock = {time: datetime, status: true};
+
       try {
         const response = await axios.post(`http://localhost:4000/api/clocks/${userId}`, clock);
         this.message = 'Enregistrement effectué';
         this.error = null;
-        this.logs.push({ action: 'Entrée', time: time, timestamp: Date.now() });
-        this.clockedIn = true;
-        this.startDateTime = time;
+        if (!this.clockIn) {
+          this.logs.push({ action: 'Entrée', time: time, timestamp: Date.now() });
+          this.startDateTime = time;
+          this.clockIn = true;
+        } else {
+          this.logs.push({ action: 'Sortie', time: time, timestamp: Date.now() });
+          this.startDateTime = null;
+          this.clockIn = false;
+        }
       } catch (error) {
         console.error("Erreur lors de la requête POST :", error);
-        this.error = `Erreur lors de l enregistrement.`;
+        this.error = `Erreur lors de l enregistrement de ${datetime}.`;
         this.message = ''; // Réinitialiser le message
       }
     },
-    async clockOut() {
-      const userId = this.$route.params.userid;
-
-      const time = this.getCurrentTime();
-      const datetime = this.getCurrentDateTime();
-      const clock = {time: datetime, status: true};
-      try {
-        const response = await axios.post(`http://localhost:4000/api/clocks/${userId}`, clock);
-        this.message = 'Enregistrement effectué';
-        this.error = null;
-        this.logs.push({ action: 'Sortie', time: time, timestamp: Date.now() });
-        this.clockedIn = false;
-        this.startDateTime = null;
-      } catch (error) {
-        console.error("Erreur lors de la requête POST :", error);
-        this.error = `Erreur lors de l enregistrement.`;
-        this.message = ''; // Réinitialiser le message
+    refresh() {
+      if (!this.clockIn) {
+        this.statut.push({ action: 'Aucune période de travail en cours' });
+      } else {
+        const workProgress = this.getCurrentTime() - this.startDateTime;
+        this.statut.push({ action: `Temps de travail écoulé, ${workProgress} (début: ${this.startDateTime})`});
       }
     },
   },
@@ -72,7 +68,7 @@ export default {
         })
         .catch(error => {
           console.error("Erreur lors de la récupération des données :", error);
-          this.error = "Erreur lors de la récupération des données. L'utilisateur n'existe pas.";
+          this.error = "Erreur lors de la récupération des données.";
         });
   },
   mounted() {
@@ -96,8 +92,8 @@ export default {
 
     <!-- Boutons d'entrée et de sortie -->
     <div class="buttons">
-      <button @click="clockIn" :disabled="clockedIn">Entrer</button>
-      <button @click="clockOut" :disabled="!clockedIn">Sortir</button>
+      <button @click="refresh">Statut</button>
+      <button @click="clock">Pointer</button>
     </div>
 
     <!-- Messages d'information ou d'erreur -->
@@ -108,6 +104,14 @@ export default {
       <p>{{ error }}</p>
     </div>
 
+    <div class="log">
+      <h2>Statut</h2>
+      <ul>
+        <li v-for="s in statut">
+          {{ s.action }}
+        </li>
+      </ul>
+    </div>
     <!-- Historique des pointages -->
     <div class="log">
       <h2>Historique des pointages</h2>
