@@ -1,19 +1,21 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import Modal from '../components/modal.vue'
+import { BButton, BModal, BTable } from 'bootstrap-vue-next'
 import {
   getWorkingTimes,
   deleteWorkingTime,
   updateWorkingTime
 } from '../repository/WorkingTimeRepository'
 
-// Déclaration des variables réactives
 const userId = ref(5)
 const workingTimes = ref([])
-const isModalVisible = ref(false)
+const isCreateModalVisible = ref(false)
+const isEditModalVisible = ref(false)
+const currentWorkingTime = ref({})
 
-// Fonction pour récupérer les temps de travail
+const fields = ['id', 'start', 'end', 'user_id', { key: 'actions', label: 'Actions' }]
+
 const fetchWorkingTimes = async () => {
   try {
     workingTimes.value = await getWorkingTimes(userId.value)
@@ -23,7 +25,6 @@ const fetchWorkingTimes = async () => {
   }
 }
 
-// Fonction pour supprimer un temps de travail
 const handleDelete = async (workingTimeId) => {
   try {
     await deleteWorkingTime(userId.value, workingTimeId)
@@ -33,13 +34,32 @@ const handleDelete = async (workingTimeId) => {
   }
 }
 
-const showModal = () => {
-  isModalVisible.value = true
+const showCreateModal = () => {
+  isCreateModalVisible.value = true
 }
 
-const closeModal = () => {
-  isModalVisible.value = false
+const closeCreateModal = () => {
+  isCreateModalVisible.value = false
 }
+
+const showEditModal = (workingTime) => {
+  currentWorkingTime.value = { ...workingTime }
+  isEditModalVisible.value = true
+}
+
+const closeEditModal = () => {
+  isEditModalVisible.value = false
+}
+
+const saveWorkingTime = () => {
+  // Logic to save the working time
+  closeCreateModal()
+}
+
+// const ModifyWorkingTime = () => {
+//   // Logic to update the working time
+//   closeEditModal()
+// }
 
 onMounted(async () => {
   const route = useRoute()
@@ -49,63 +69,58 @@ onMounted(async () => {
   await fetchWorkingTimes()
 })
 </script>
-
 <template>
-  <h1>Working Times</h1>
-  <button @click="showModal">Create a WorkingTime</button>
-
-  <Modal v-if="isModalVisible" @close="closeModal">
-    <template #header>
-      <h3>Create a New Working Time</h3>
-      <button class="btn-close" @click="closeModal">x</button>
-    </template>
-    <template #body>
-      <!-- Formulaire ou contenu pour créer un nouveau temps de travail -->
-    </template>
-    <template #footer>
-      <button class="btn-green" @click="closeModal">Save</button>
-    </template>
-  </Modal>
-
   <div class="container">
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Start</th>
-          <th>End</th>
-          <th>User ID</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="workingTime in workingTimes" :key="workingTime.id">
-          <td>{{ workingTime.id }}</td>
-          <td>{{ workingTime.start }}</td>
-          <td>{{ workingTime.end }}</td>
-          <td>{{ workingTime.user_id }}</td>
-          <td>
-            <button @click="showModal()">Edit</button>
-            <Modal v-if="isModalVisible" @close="closeModal">
-              <template #header>
-                <h3>Create a New Working Time</h3>
-                <button class="btn-close" @click="closeModal">x</button>
-              </template>
-              <template #body>
-                <!-- Formulaire ou contenu pour créer un nouveau temps de travail -->
-              </template>
-              <template #footer>
-                <button @click="updateWorkingTime(workingTime.user_id, workingTime.id)">
-                  Edit
-                </button>
-                <button class="btn-green" @click="closeModal">Save</button>
-              </template>
-            </Modal>
-            <button @click="handleDelete(workingTime.id)">Delete</button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+    <h1>Working Times</h1>
+    <b-button @click="showCreateModal">Create a WorkingTime</b-button>
+
+    <!-- Create Modal -->
+    <b-modal
+      v-model="isCreateModalVisible"
+      title="Create a New Working Time"
+      @close="closeCreateModal"
+      centered
+    >
+      <template #modal-header>
+        <h3>Create a New Working Time</h3>
+        <b-button variant="close" @click="closeCreateModal">x</b-button>
+      </template>
+      <div>
+        <input placeholder="Start" type="datetime-local" />
+        <input placeholder="End" type="datetime-local" />
+      </div>
+      <template #modal-body> /></template>
+      <template #modal-footer>
+        <b-button variant="primary" @click="saveWorkingTime">Save</b-button>
+      </template>
+    </b-modal>
+
+    <!-- Edit Modal -->
+    <b-modal
+      v-model="isEditModalVisible"
+      title="Edit Working Time"
+      @close="closeEditModal"
+      centered
+    >
+      <template #modal-header>
+        <h3>Edit Working Time</h3>
+        <b-button variant="close" @click="closeEditModal">x</b-button>
+      </template>
+      <template #modal-body>
+        <b-form-input v-model="currentWorkingTime.start" placeholder="Start Time"></b-form-input>
+        <b-form-input v-model="currentWorkingTime.end" placeholder="End Time"></b-form-input>
+      </template>
+      <template #modal-footer>
+        <b-button variant="primary" @click="updateWorkingTime">Save</b-button>
+      </template>
+    </b-modal>
+
+    <b-table class="text-center" striped hover :items="workingTimes" :fields="fields">
+      <template #cell(actions)="data">
+        <b-button size="sm" @click="showEditModal(data.item)">Edit</b-button>
+        <b-button size="sm" variant="danger" @click="handleDelete(data.item.id)">Delete</b-button>
+      </template>
+    </b-table>
   </div>
 </template>
 
@@ -116,17 +131,5 @@ onMounted(async () => {
 }
 h1 {
   text-align: center;
-}
-table {
-  width: calc(100% - 20px);
-  margin: 10px;
-  text-align: center;
-  border-collapse: collapse;
-  border: 1px solid black;
-  border-radius: 10px;
-  -webkit-border-radius: 10px;
-  -moz-border-radius: 10px;
-  -ms-border-radius: 10px;
-  -o-border-radius: 10px;
 }
 </style>
