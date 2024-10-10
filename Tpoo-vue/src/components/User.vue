@@ -1,6 +1,5 @@
 <script setup>
-
-import { ref, reactive, computed, watch, onMounted } from 'vue';
+import { ref, reactive, computed, onMounted } from 'vue';
 import { fetchUserById, fetchUsers, createUser, deleteUser, updateUser } from '../repository/UserRepository';
 
 const users = reactive([]);
@@ -52,14 +51,13 @@ function openModal(user) {
   selectedUserId.value = user.id;
   first.value = user.username;
   last.value = user.email;
-  showModal.value = true; // Afficher la modale
+  showModal.value = true;
 }
-
 
 // Fermer la modale
 function closeModal() {
   showModal.value = false;
-  selectedUserId.value = null; // Réinitialiser l'utilisateur sélectionné
+  selectedUserId.value = null;
   first.value = '';
   last.value = '';
 }
@@ -68,7 +66,7 @@ function closeModal() {
 async function update() {
   if (selectedUserId.value && first.value && last.value) {
     await updateUser(selectedUserId.value, { username: first.value, email: last.value });
-    closeModal(); // Fermer la modale après mise à jour
+    closeModal();
     await loadUsers();
   }
 }
@@ -83,10 +81,10 @@ onMounted(async () => {
 
 <template>
   <div class="User">
-    <div><input v-model="prefix" placeholder="recherche"></div>
+    <div><input v-model="prefix" placeholder="Recherche"></div>
 
     <!-- Tableau pour afficher les utilisateurs -->
-    <table>
+    <table class="table table-striped">
       <thead>
         <tr>
           <th>Nom d'utilisateur</th>
@@ -94,47 +92,108 @@ onMounted(async () => {
           <th>Actions</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody class="tbody">
         <tr v-for="user in filteredUsers" :key="user.id">
           <td>{{ user.username }}</td>
           <td>{{ user.email }}</td>
           <td>
-            <button class="edit" @click="openModal(user)">Modifier</button>
-            <button class="delete" @click="() => { del(user.id); }">Supprimer</button>
+            <button class="btn custom-edit-btn" @click="openModal(user)">Modifier</button>
+            <button class="btn custom-delete-btn" @click="() => { del(user.id); }">Supprimer</button>
           </td>
         </tr>
       </tbody>
     </table>
 
     <div>
-      <label>Créer un utilisateur : </label>
+      <label>Créer un utilisateur :</label>
       <label>Nom d'utilisateur : <input v-model="first" placeholder="Nom d'utilisateur"></label>
       <label>Email : <input v-model="last" placeholder="Email"></label>
     </div>
 
     <div class="buttons">
-      <button @click="create">Créer</button>
+      <button class="btn custom-create-btn" @click="create">Créer</button>
     </div>
 
-    <!-- Modale pour modifier l'utilisateur -->
-    <div v-if="showModal" class="modal-overlay">
-      <div class="modal">
-        <h3>Modifier l'utilisateur</h3>
-        <label>Nom d'utilisateur : <input v-model="first" placeholder="Nom d'utilisateur"></label>
-        <label>Email : <input v-model="last" placeholder="Email"></label>
-        <div class="modal-buttons">
-          <button class="edit" @click="update">Confirmer</button>
-          <button class="delete" @click="closeModal">Annuler</button>
+    <!-- Modale Bootstrap -->
+    <div class="modal fade show" tabindex="-1" style="display: block;" v-if="showModal">
+      <div class="modal-dialog">
+        <div class="modal-content custom-modal">
+          <div class="modal-header">
+            <h5 class="modal-title">Modifier l'utilisateur</h5>
+            <button type="button" class="btn-close" aria-label="Close" @click="closeModal"></button>
+          </div>
+          <div class="modal-body">
+            <label>Nom d'utilisateur : <input v-model="first" placeholder="Nom d'utilisateur" class="form-control"></label>
+            <label>Email : <input v-model="last" placeholder="Email" class="form-control"></label>
+          </div>
+          <div class="modal-footer">
+            <button class="btn custom-edit-btn" @click="update">Confirmer</button>
+            <button class="btn custom-delete-btn" @click="closeModal">Annuler</button>
+          </div>
         </div>
       </div>
-
     </div>
   </div>
 </template>
 
-<style>
-* {
-  font-size: inherit;
+<style scoped>
+/* Styles personnalisés pour les boutons */
+.custom-edit-btn {
+  background-color: #2d5531; 
+  color: white;
+  border-radius: 10px;
+}
+
+.custom-edit-btn:hover {
+  background-color: rgb(27, 100, 42);
+}
+
+.custom-delete-btn {
+  background-color: #dc3545; 
+  color: white;
+  border-radius: 10px;
+}
+
+.custom-delete-btn:hover {
+  background-color: #c82333;
+}
+
+.custom-create-btn {
+  background-color: #007bff;
+  color: white;
+  border-radius: 10px;
+}
+
+.custom-create-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Styles personnalisés pour la modale */
+.custom-modal {
+  background-color: rgb(50, 48, 48);
+  color: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.modal-footer {
+  border-top: 1px solid #dee2e6;
+}
+
+/* Ajustements globaux pour le style */
+input {
+  display: block;
+  margin-bottom: 10px;
+}
+
+label {
+  margin-bottom: 5px;
+  display: block;
 }
 
 table {
@@ -144,7 +203,7 @@ table {
 }
 
 th, td {
-  border: 1px solid #ffffff;
+  border: 1px solid #3d3a3a;
   padding: 8px;
   text-align: left;
 }
@@ -153,67 +212,11 @@ th {
   background-color: #2d5531;
 }
 
+tbody {
+  background-color: #565252;
+}
+
 button {
   margin-right: 5px;
-}
-
-input {
-  display: block;
-  margin-bottom: 10px;
-}
-
-/* Styles pour la modale */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.modal {
-  background: rgb(50, 48, 48);
-  padding: 20px;
-  border-radius: 15px;
-  width: 300px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.modal-buttons {
-  margin-top: 20px;
-  display: flex;
-  justify-content: space-between;
-}
-button {
-  border: none;
-  padding: 10px 20px;
-  border-radius: 10px; 
-  font-size: 14px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-
-button.edit {
-  background-color: #2d5531; 
-  color: white;
-}
-
-button.edit:hover {
-  background-color: rgb(27, 100, 42); 
-}
-
-
-button.delete {
-  background-color: #dc3545; 
-  color: white;
-}
-
-button.delete:hover {
-  background-color: #c82333; 
 }
 </style>
