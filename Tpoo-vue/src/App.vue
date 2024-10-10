@@ -1,20 +1,44 @@
 <script setup>
+import { ref, onMounted } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
+import { fetchUserById } from './repository/UserRepository' 
+
+const connectedUser = ref({ username: '', email: '' });
+
+onMounted(async () => {
+  const loggedInUserId = '1'; // Remplacez par l'ID réel de l'utilisateur connecté
+  try {
+    const user = await fetchUserById(loggedInUserId); // Récupération de l'utilisateur
+
+    // Vérification que l'utilisateur existe et qu'il a bien les propriétés attendues
+    if (user && user.data) {
+      connectedUser.value = { 
+        username: user.data.username, 
+        email: user.data.email 
+      }; // Mise à jour des données
+      console.log('Utilisateur récupéré :', connectedUser.value);
+    } else {
+      console.warn('Aucun utilisateur trouvé ou données incomplètes.');
+    }
+  } catch (error) {
+    console.error('Erreur lors de la récupération de l\'utilisateur :', error);
+  }
+});
+
 </script>
 
 <template>
   <header>
-    
     <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
 
     <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+      <HelloWorld msg="You did it!" :username="connectedUser.username" :email="connectedUser.email" />
 
       <nav>
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/about">About</RouterLink>
-        <RouterLink to="/user">user</RouterLink>
+        <RouterLink to="/user">User</RouterLink>
       </nav>
     </div>
   </header>

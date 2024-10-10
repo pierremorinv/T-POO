@@ -4,12 +4,14 @@ export async function fetchUserById(id) {
     try {
       const response = await fetch(`http://localhost:4000/api/users/${id}`);
       if (!response.ok) {
-        throw new Error('Erreur lors de la récupération de l\'utilisateur connecté');
+        throw new Error('Erreur lors de la récupération de l\'utilisateur');
       }
       const data = await response.json();
-      return data.user;
+      console.log('Données récupérées :', data)
+      return data; // On renvoie directement les données reçues
     } catch (error) {
-      console.error('Erreur lors de la récupération de l\'utilisateur connecté :', error);
+      console.error('Erreur lors de la récupération de l\'utilisateur :', error);
+      throw error; // Propagation de l'erreur
     }
   }
   
