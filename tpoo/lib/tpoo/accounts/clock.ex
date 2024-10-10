@@ -4,7 +4,7 @@ defmodule Tpoo.Accounts.Clock do
 
   schema "clocks" do
     field :status, :boolean, default: false
-    field :time, :utc_datetime_usec, default: DateTime.utc_now()
+    field :time, :utc_datetime_usec
     field :user_id, :id
 
     timestamps(type: :utc_datetime_usec)
@@ -14,6 +14,6 @@ defmodule Tpoo.Accounts.Clock do
   def changeset(clock, attrs) do
     clock
     |> cast(attrs, [:time, :status, :user_id])
-    |> validate_required([:status, :user_id])
+    |> validate_required([:time, :status, :user_id])
   end
 end

@@ -18,6 +18,11 @@ const router = createRouter({
       path: '/user',
       name: 'user',
       component: () => import('../components/User.vue')
+    },
+    {
+      path: '/clock/:userid',
+      name: 'clock',
+      component: () => import('../components/ClockManager.vue')
     }
   ]
 })

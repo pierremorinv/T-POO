@@ -13,10 +13,7 @@ defmodule TpooWeb.ClockController do
 
   def create(conn, clock_params) do
 
-    current_time         = DateTime.utc_now()
-    updated_clock_params = Map.put(clock_params, "time", current_time)
-
-    with {:ok, %Clock{} = clock} <- Accounts.create_clock(updated_clock_params) do
+    with {:ok, %Clock{} = clock} <- Accounts.create_clock(clock_params) do
       conn
       |> put_status(:created)
       |> put_resp_header("location", ~p"/api/clocks/#{clock.id}")
