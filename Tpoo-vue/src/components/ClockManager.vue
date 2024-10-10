@@ -83,7 +83,6 @@ export default {
 <template>
   <div class="time-tracker">
     <h1 class="green">CLOCK MANAGER</h1>
-    <h2 class="bg-blue">{{ clocks }}</h2>
 
     <!-- Affichage de l'heure actuelle -->
     <div class="current-time">
