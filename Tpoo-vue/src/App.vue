@@ -38,7 +38,7 @@ onMounted(async () => {
         <RouterLink to="/user">user</RouterLink>
         <RouterLink to="/chartManager">Charts Manager</RouterLink>
         <RouterLink to="/workingTimes">WorkingTimes</RouterLink>
-
+        <!-- <RouterLink to="/clock">Clocks Manager</RouterLink> -->
       </nav>
     </div>
   </header>
