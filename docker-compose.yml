@@ -1,0 +1,42 @@
+version: "3.8"
+services:
+  # Service pour le backend Elixir/Phoenix
+  backend:
+    build:
+      context: ./tpoo
+      dockerfile: Dockerfile
+    command: sh -c "mix ecto.create && mix ecto.migrate && mix phx.server"
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./tpoo:/app
+    environment:
+      - DATABASE_URL=ecto://julienbarra:@db/tpoo_dev
+      - MIX_ENV=dev # Utiliser 'prod' si c'est pour la production
+    depends_on:
+      - db
+
+  # Service pour le frontend Vue.js
+  frontend:
+    build:
+      context: ./Tpoo-vue
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./Tpoo-vue:/app
+    depends_on:
+      - backend
+
+  # Service pour la base de données PostgreSQL
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: julienbarra
+      POSTGRES_PASSWORD: "" # Définit un mot de passe ici ou laisse vide avec ""
+      POSTGRES_DB: tpoo_dev
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:
