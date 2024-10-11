@@ -1,72 +1,85 @@
-<<<<<<< Updated upstream
-=======
-<script>
-import axios from "axios";
+<script setup>
+import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+import { getCurrentTime, getCurrentDateTime, save } from '../repository/ClockManagerRepository.js'
 
-export default {
-  data() {
-    return {
-      currentTime: this.getCurrentTime(), // Heure actuelle
-      startDateTime: null, // Vérifie si on est dans une période de travail
-      clockIn: false, // Statut de pointage
-      logs: [], // Historique des pointages
-      statut: [], // Statut
-      message: '', // Message d'information
-      error: null // Message d'erreur
-    };
-  },
-  methods: {
-    getCurrentTime() {
-      const date = new Date();
-      return date.toLocaleTimeString();
-    },
-    getCurrentDateTime() {
-      const current = new Date();
-      const date = current.getFullYear()+'-'+(current.getMonth()+1)+'-'+current.getDate();
-      const time = current.getHours().toString().padStart(2, '0') + ":" + current.getMinutes().toString().padStart(2, '0') + ":" + current.getSeconds().toString().padStart(2, '0');
-      return date + ' ' + time;
-    },
-    async clock() {
-      const userId = this.$route.params.userid;
-      const time = this.getCurrentTime();
-      const datetime = this.getCurrentDateTime();
-      const clock = {time: datetime, status: true};
+const userId = ref(3)
+const clockData = ref([]);
 
-      try {
-        const response = await axios.post(`http://localhost:4000/api/clocks/${userId}`, clock);
-        this.message = 'Enregistrement effectué';
-        this.error = null;
-        if (!this.clockIn) {
-          this.logs.push({ action: 'Entrée', time: time, timestamp: Date.now() });
-          this.startDateTime = time;
-          this.clockIn = true;
-        } else {
-          this.logs.push({ action: 'Sortie', time: time, timestamp: Date.now() });
-          this.startDateTime = null;
-          this.clockIn = false;
-        }
-      } catch (error) {
-        console.error("Erreur lors de la requête POST :", error);
-        this.error = `Erreur lors de l enregistrement de ${datetime}.`;
-        this.message = ''; // Réinitialiser le message
-      }
-    },
-    refresh() {
-      if (!this.clockIn) {
-        this.statut.push({ action: 'Aucune période de travail en cours' });
-      } else {
-        const workProgress = this.getCurrentTime() - this.startDateTime;
-        this.statut.push({ action: `Temps de travail écoulé, ${workProgress} (début: ${this.startDateTime})`});
-      }
-    },
-  },
-  mounted() {
-    // Mise à jour de l'heure actuelle toutes les secondes
-    setInterval(() => {
-      this.currentTime = this.getCurrentTime();
-    }, 1000);
+const currentTime = ref(getCurrentTime()); // Heure actuelle
+const startDateTime = ref(null); // Vérifie si on est dans une période de travail
+const clockIn = ref(false); // Statut de pointage
+const logs = ref([]); // Historique des pointages
+const statut = ref([]); // Statut
+const message = ref(''); // Message d'information
+const error = ref(null); // Message d'erreur
+
+const refresh = () => {
+  if (!clockIn.value) {
+    statut.value.push({ action: 'Aucune période de travail en cours' });
+  } else {
+    const workProgress = `${progress(startDateTime.value, getCurrentTime())} (début: ${startDateTime.value})`;
+    statut.value.push({ action: `Temps de travail écoulé, ${workProgress}` });
   }
-};
+}
+
+const clock = async () => {
+  const time = getCurrentTime()
+  const datetime = getCurrentDateTime()
+  try {
+    const data = await save(
+        {time: datetime, status: true},
+        userId.value
+    )
+    console.log('Clock created successfully')
+    clockData.value.push(data)
+  } catch (error) {
+    console.error('Failed to create clock for this user:', error)
+  }
+  if (!clockIn.value) {
+    logs.value.push({ action: 'Entrée', time, timestamp: Date.now() });
+    startDateTime.value = time;
+    clockIn.value = true;
+  } else {
+    logs.value.push({ action: 'Sortie', time, timestamp: Date.now() });
+    startDateTime.value = null;
+    clockIn.value = false;
+  }
+}
+
+const progress = (start, end) => {
+  const [startHours, startMinutes, startSeconds] = start.split(':').map(Number);
+  const [endHours, endMinutes, endSeconds] = end.split(':').map(Number);
+  const startInSeconds = startHours * 3600 + startMinutes * 60 + startSeconds;
+  const endInSeconds = endHours * 3600 + endMinutes * 60 + endSeconds;
+  let elapsed = endInSeconds - startInSeconds;
+
+  if (elapsed < 0) {
+    // Cas où l'heure de fin est après minuit le jour suivant
+    elapsed += 24 * 3600;
+  }
+
+  const hours = Math.floor(elapsed / 3600);
+  elapsed %= 3600;
+  const minutes = Math.floor(elapsed / 60);
+  const seconds = Math.floor(elapsed % 60);
+
+  return [hours, minutes, seconds]
+      .map(unit => String(unit).padStart(2, '0'))
+      .join(':');
+}
+
+// Mettre à jour l'heure actuelle toutes les secondes
+onMounted(async () => {
+  const route = useRoute()
+  if (route.params.userID) {
+    userId.value = route.params.userID
+  }
+
+  setInterval(() => {
+    currentTime.value = getCurrentTime();
+  }, 1000);
+});
 </script>
 
 <template>
@@ -92,14 +105,16 @@ export default {
       <p>{{ error }}</p>
     </div>
 
+    <!-- Affichage du statut -->
     <div class="log">
       <h2>Statut</h2>
       <ul>
-        <li v-for="s in statut">
+        <li v-for="(s, index) in statut" :key="index">
           {{ s.action }}
         </li>
       </ul>
     </div>
+
     <!-- Historique des pointages -->
     <div class="log">
       <h2>Historique des pointages</h2>
@@ -156,4 +171,3 @@ button {
   margin: 5px 0;
 }
 </style>
->>>>>>> Stashed changes

@@ -6,7 +6,7 @@ import { fetchUserById } from './repository/UserRepository'
 const connectedUser = ref({ username: '', email: '' });
 
 onMounted(async () => {
-  const loggedInUserId = '3'; // Remplacez par l'ID réel de l'utilisateur connecté
+  const loggedInUserId = '1'; // Remplacez par l'ID réel de l'utilisateur connecté
   try {
     const user = await fetchUserById(loggedInUserId); // Récupération de l'utilisateur
 
@@ -25,7 +25,6 @@ onMounted(async () => {
   }
 });
 
-
 </script>
 
 <template>
@@ -38,7 +37,7 @@ onMounted(async () => {
         <RouterLink to="/user">user</RouterLink>
         <RouterLink to="/chartManager">Charts Manager</RouterLink>
         <RouterLink to="/workingTimes">WorkingTimes</RouterLink>
-        <!-- <RouterLink to="/clock">Clocks Manager</RouterLink> -->
+        <RouterLink to="/clock">Clocks Manager</RouterLink>
       </nav>
     </div>
   </header>
