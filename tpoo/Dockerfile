@@ -1,29 +1,25 @@
-# Dockerfile for Phoenix backend
-FROM elixir:1.14-alpine AS build
-
-# Install dependencies
-RUN apk add --no-cache build-base npm git
-
-# Set working directory
+# Start from the Elixir image
+FROM elixir:1.14
+ 
+RUN sed -i -e 's/^APT/# APT/' -e 's/^DPkg/# DPkg/' /etc/apt/apt.conf.d/docker-clean
+# Install curl and other necessary packages
+RUN apt-get update && \
+    apt-get install -y curl gnupg
+ 
+ 
+# Set the working directory
 WORKDIR /app
-
-# Install Hex + Rebar
+ 
+# Copy the application files
+COPY . .
+ 
+# Install Hex and Rebar
 RUN mix local.hex --force && \
     mix local.rebar --force
-
-# Cache elixir deps
-COPY mix.exs mix.lock ./
+ 
+# Install Elixir dependencies
 RUN mix deps.get
 
-# Copy the rest of the application code
-COPY . .
-
-# Compile the application
-RUN mix deps.compile
-RUN mix compile
-
-# Expose port
-EXPOSE 4000
-
-# Run the Phoenix server
+# Execute the entrypoint
 CMD ["mix", "phx.server"]
+ 
