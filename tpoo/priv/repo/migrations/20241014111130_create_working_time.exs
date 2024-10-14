@@ -1,4 +1,4 @@
-defmodule MyApp.Repo.Migrations.Workingtime do
+defmodule MyApp.Repo.Migrations.CreateWorkingTime do
   use Ecto.Migration
 
   def change do

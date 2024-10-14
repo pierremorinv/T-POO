@@ -1,4 +1,4 @@
-defmodule MyApp.Repo.Migrations.Clock do
+defmodule MyApp.Repo.Migrations.CreateClocks do
   use Ecto.Migration
 
   def change do
