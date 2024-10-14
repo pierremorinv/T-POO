@@ -2,9 +2,9 @@ import Config
 
 # Configure your database
 config :tpoo, Tpoo.Repo,
-  username: "julienbarra",
-  password: "",
-  hostname: "db",
+  username: "postgres",
+  password: "postgres",
+  hostname: "postgres",
   database: "tpoo_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,

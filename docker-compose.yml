@@ -11,7 +11,7 @@ services:
     volumes:
       - ./tpoo:/app
     environment:
-      - DATABASE_URL=ecto://julienbarra:@db/tpoo_dev
+      - DATABASE_URL=ecto://postgres:postgres@db/tpoo_dev
       - MIX_ENV=dev # Utiliser 'prod' si c'est pour la production
     depends_on:
       - db
@@ -32,8 +32,8 @@ services:
   db:
     image: postgres:13
     environment:
-      POSTGRES_USER: julienbarra
-      POSTGRES_PASSWORD: "" # Définit un mot de passe ici ou laisse vide avec ""
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "postgres" # Définit un mot de passe ici ou laisse vide avec ""
       POSTGRES_DB: tpoo_dev
     volumes:
       - postgres-data:/var/lib/postgresql/data

@@ -21,4 +21,4 @@ RUN npm run build
 EXPOSE 5173
 
 # Démarrer l'application Vue.js
-CMD ["npm", "run", "serve"]
+CMD ["npm", "run", "dev"]
