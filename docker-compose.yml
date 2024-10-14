@@ -1,0 +1,37 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tpoo_dev
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./Tpoo
+    environment:
+      DATABASE_URL: "ecto://postgres:postgres@db/tpoo_dev"
+      SECRET_KEY_BASE: "4N1k9s3jK8lM2nO5pQ6rT7uV8wX9yZ0aB1cD2eF3gH4iJ5kL6mN7oP8qR9sT0uV"
+      PORT: 4000
+    depends_on:
+      - db
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./Tpoo:/app
+    command: mix phx.server
+
+  frontend:
+    build: ./tpoo-vue
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./tpoo-vue:/app
+
+volumes:
+  postgres_data:
