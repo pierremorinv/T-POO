@@ -51,7 +51,7 @@ defmodule TpooWeb.WorkingtimeController do
       {:ok, workingtime} ->
         conn
         |> put_status(:created)
-        |> put_resp_header("location", ~p"/api/workingtime/#{user_id}/#{workingtime.id}")
+        |> put_resp_header("location", ~p"/api/protected/workingtime/#{user_id}/#{workingtime.id}")
         |> render(:show, workingtime: workingtime)
       {:error, changeset} ->
         conn

@@ -81,21 +81,18 @@ export default {
 </script>
 
 <template>
-  <div class="time-tracker">
-    <h1 class="green">CLOCK MANAGER</h1>
-
-    <!-- Affichage de l'heure actuelle -->
-    <div class="current-time">
-      <p>{{ currentTime }}</p>
-    </div>
-
-    <!-- Boutons d'entrée et de sortie -->
-    <div class="buttons">
-      <button @click="refresh">Statut</button>
-      <button @click="clock">Pointer</button>
-    </div>
-
-    <!-- Messages d'information ou d'erreur -->
+  <main class="clocking-container">
+    <header class="header-wrapper">
+      <h1 class="date-display">Mardi 15 Octobre 2024</h1>
+      <div class="profile-icon" aria-hidden="true"></div>
+    </header>
+    <section class="time-display">
+      <div class="current-time">{{ currentTime }}</div>
+      <div class="buttons">
+        <button @click="refresh">Statut</button>
+        <button @click="clock">Pointer</button>
+      </div>
+    </section>
     <div v-if="message" class="message">
       <p>{{ message }}</p>
     </div>
@@ -111,7 +108,11 @@ export default {
         </li>
       </ul>
     </div>
+<<<<<<< Updated upstream
     <!-- Historique des pointages -->
+=======
+
+>>>>>>> Stashed changes
     <div class="log">
       <h2>Historique des pointages</h2>
       <ul>
@@ -120,14 +121,10 @@ export default {
         </li>
       </ul>
     </div>
-  </div>
+  </main>
 </template>
 
 <style scoped>
-.time-tracker {
-  text-align: center;
-  font-family: Arial, sans-serif;
-}
 
 .current-time {
   font-size: 2em;
@@ -166,4 +163,51 @@ button {
 .log li {
   margin: 5px 0;
 }
+<<<<<<< Updated upstream
 </style>
+=======
+
+.clocking-container {
+  background-color: #181818;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: Inter, sans-serif;
+  color: #fff;
+  font-weight: 400;
+  line-height: 1;
+  padding: 45px 80px 100px;
+  align-items: center;
+}
+
+.header-wrapper {
+  align-self: flex-end;
+  display: flex;
+  width: 850px;
+  max-width: 100%;
+  font-size: 32px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-right: -4px;
+}
+
+.date-display {
+  align-self: flex-end;
+}
+
+.profile-icon {
+  background-color: #444;
+  border-radius: 50%;
+  width: 81px;
+  height: 75px;
+  margin-left: -4px;
+}
+
+.current-time {
+  font-size: 128px;
+  align-self: center;
+  margin-top: 50px;
+}
+
+</style>
+>>>>>>> Stashed changes

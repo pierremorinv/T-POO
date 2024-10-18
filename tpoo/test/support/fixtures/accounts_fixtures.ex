@@ -48,4 +48,32 @@ defmodule Tpoo.AccountsFixtures do
 
     workingtime
   end
+
+  @doc """
+  Generate a team.
+  """
+  def team_fixture(attrs \\ %{}) do
+    {:ok, team} =
+      attrs
+      |> Enum.into(%{
+
+      })
+      |> Tpoo.Accounts.create_team()
+
+    team
+  end
+
+  @doc """
+  Generate a role.
+  """
+  def role_fixture(attrs \\ %{}) do
+    {:ok, role} =
+      attrs
+      |> Enum.into(%{
+        title: "some title"
+      })
+      |> Tpoo.Accounts.create_role()
+
+    role
+  end
 end

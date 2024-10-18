@@ -14,6 +14,10 @@ defmodule TpooWeb.Router do
     plug :accepts, ["json"]
   end
 
+  pipeline :authenticated do
+    plug MyAppWeb.Plugs.VerifyCsrfToken
+  end
+
   scope "/", TpooWeb do
     pipe_through :browser
 
@@ -23,23 +27,31 @@ defmodule TpooWeb.Router do
   scope "/api", TpooWeb do
     pipe_through :api
 
-    # User routes
-    get "/users", UserController, :index
-    get "/users/:id", UserController, :show
-    post "/users", UserController, :create
-    put "/users/:id", UserController, :update
-    delete "/users/:id", UserController, :delete
+    post "/users/sign_in", UserController, :sign_in
+    post "/users/sign_up", UserController, :sign_up
+    post "/users/sign_out", UserController, :sign_out
 
-    # Working time routes
-    get "/workingtime/:user_id", WorkingtimeController, :index  # Liste toutes les heures de travail d'un utilisateur
-    get "/workingtime/:user_id/:id", WorkingtimeController, :show  # Récupère une heure de travail spécifique
-    post "/workingtime/:user_id", WorkingtimeController, :create  # Crée une nouvelle heure de travail
-    put "/workingtime/:user_id/:id", WorkingtimeController, :update  # Met à jour une heure de travail
-    delete "/workingtime/:user_id/:id", WorkingtimeController, :delete  # Supprime une heure de travail
+    scope "/protected", as: :protected do
+      pipe_through :authenticated
 
-    # Clock routes
-    get "/clocks/:user_id", ClockController, :show
-    post "/clocks/:user_id", ClockController, :create
+      # User routes
+      get "/users", UserController, :index
+      get "/users/:id", UserController, :show
+      post "/users", UserController, :create
+      put "/users/:id", UserController, :update
+      delete "/users/:id", UserController, :delete
+
+      # Working time routes
+      get "/workingtime/:user_id", WorkingtimeController, :index  # Liste toutes les heures de travail d'un utilisateur
+      get "/workingtime/:user_id/:id", WorkingtimeController, :show  # Récupère une heure de travail spécifique
+      post "/workingtime/:user_id", WorkingtimeController, :create  # Crée une nouvelle heure de travail
+      put "/workingtime/:user_id/:id", WorkingtimeController, :update  # Met à jour une heure de travail
+      delete "/workingtime/:user_id/:id", WorkingtimeController, :delete  # Supprime une heure de travail
+
+      # Clock routes
+      get "/clocks/:user_id", ClockController, :show
+      post "/clocks/:user_id", ClockController, :create
+    end
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development

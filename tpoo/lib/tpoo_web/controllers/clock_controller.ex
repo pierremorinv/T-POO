@@ -16,7 +16,7 @@ defmodule TpooWeb.ClockController do
     with {:ok, %Clock{} = clock} <- Accounts.create_clock(clock_params) do
       conn
       |> put_status(:created)
-      |> put_resp_header("location", ~p"/api/clocks/#{clock.id}")
+      |> put_resp_header("location", ~p"/api/protected/clocks/#{clock.id}")
       |> render(:show, clock: clock)
     end
   end
