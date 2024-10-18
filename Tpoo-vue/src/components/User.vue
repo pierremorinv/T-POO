@@ -29,6 +29,18 @@ async function loadUsers() {
   }
 }
 
+// Chargement des utilisateurs avec des données fictives
+// async function loadUsers() {
+//   const userData = [
+//     { id: 1, username: 'JohnDoe', email: 'john@example.com' },
+//     { id: 2, username: 'JaneSmith', email: 'jane@example.com' },
+//     { id: 3, username: 'AlexBrown', email: 'alex@example.com' }
+//   ];
+  
+//   users.splice(0, users.length, ...userData);
+// }
+
+
 // Création d'un nouvel utilisateur
 async function create() {
   if (first.value && last.value) {
@@ -86,9 +98,9 @@ onMounted(async () => {
       <div class="user-table">
         <input v-model="prefix" placeholder="Recherche" />
 
-        <table class="table table-striped">
+        <table class="table table-dark table-striped">
           <thead>
-            <tr>
+            <tr>  
               <th>Nom d'utilisateur</th>
               <th>Email</th>
               <th>Actions</th>
@@ -165,10 +177,15 @@ onMounted(async () => {
 }
 
 /* Styles personnalisés pour les boutons */
+.custom-edit-btn,
+.custom-delete-btn,
+.custom-create-btn {
+  border-radius: 10px;
+}
+
 .custom-edit-btn {
   background-color: #2d5531;
   color: white;
-  border-radius: 10px;
 }
 
 .custom-edit-btn:hover {
@@ -178,7 +195,6 @@ onMounted(async () => {
 .custom-delete-btn {
   background-color: #dc3545;
   color: white;
-  border-radius: 10px;
 }
 
 .custom-delete-btn:hover {
@@ -188,7 +204,6 @@ onMounted(async () => {
 .custom-create-btn {
   background-color: #007bff;
   color: white;
-  border-radius: 10px;
 }
 
 .custom-create-btn:hover {
@@ -204,12 +219,9 @@ onMounted(async () => {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-.modal-header {
-  border-bottom: 1px solid #dee2e6;
-}
-
+.modal-header,
 .modal-footer {
-  border-top: 1px solid #dee2e6;
+  border-bottom: 1px solid #dee2e6;
 }
 
 /* Ajustements globaux pour le style */
@@ -229,18 +241,25 @@ table {
   margin-top: 20px;
 }
 
-th, td {
+th,
+td {
   border: 1px solid #3d3a3a;
   padding: 8px;
   text-align: left;
+  color: white; /* Le texte dans les cellules sera en blanc */
 }
 
 th {
-  background-color: #2d5531;
+  background-color: #2c2e2c;
 }
 
-tbody {
-  background-color: #565252;
+/* Alternance de couleurs pour les lignes */
+:deep(tbody tr:nth-child(even)) {
+  background-color: #4f4e4e; /* Gris plus clair */
+}
+
+:deep(tbody tr:nth-child(odd)) {
+  background-color: #212020; /* Gris foncé */
 }
 
 button {
