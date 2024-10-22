@@ -12,5 +12,9 @@ export default defineConfig({
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
-  }
+  },
+  build: {
+      outDir: '../tpoo-mobile/www', // Répertoire où Vite générera le build
+      emptyOutDir: true // Nettoie le répertoire de destination avant le build
+    }
 })
