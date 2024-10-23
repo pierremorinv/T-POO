@@ -74,7 +74,7 @@ async function update() {
 // Chargement des utilisateurs au montage du composant
 onMounted(async () => {
   await loadUsers();
-  const loggedInUserId = '3'; 
+  const loggedInUserId = '1';
   connectedUser.value = await fetchUserById(loggedInUserId);
 });
 </script>
