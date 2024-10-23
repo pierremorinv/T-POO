@@ -29,6 +29,9 @@ async function loadUsers() {
   }
 }
 
+
+
+
 // Création d'un nouvel utilisateur
 async function create() {
   if (first.value && last.value) {
@@ -99,8 +102,16 @@ onMounted(async () => {
               <td>{{ user.username }}</td>
               <td>{{ user.email }}</td>
               <td>
-                <button class="btn custom-edit-btn" @click="openModal(user)">Modifier</button>
-                <button class="btn custom-delete-btn" @click="() => { del(user.id); }">Supprimer</button>
+                <!-- Bouton "Modifier" avec l'icône de crayon -->
+                <button class="btn custom-edit-btn" @click="openModal(user)">
+                  <i class="bi bi-pencil-fill"></i>
+                </button>
+
+<!-- Bouton "Supprimer" avec l'icône de poubelle -->
+                <button class="btn custom-delete-btn" @click="() => { del(user.id); }">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+
               </td>
             </tr>
           </tbody>
@@ -187,6 +198,23 @@ onMounted(async () => {
 .custom-delete-btn:hover {
   background-color: #c82333;
 }
+
+.custom-edit-btn, .custom-delete-btn {
+  padding: 5px;
+  border: none;
+  background-color: transparent; /* Pour enlever le fond des boutons */
+  cursor: pointer;
+}
+
+.custom-edit-btn i, .custom-delete-btn i {
+  font-size: 1.2rem; /* Ajustez la taille des icônes ici */
+  color: #007bff; /* Couleur pour le crayon (modifier) */
+}
+
+.custom-delete-btn i {
+  color: #dc3545; /* Couleur pour la poubelle (supprimer) */
+}
+
 
 .custom-create-btn {
   background-color: #007bff;
