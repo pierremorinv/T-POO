@@ -43,18 +43,7 @@ export default {
         console.error('Failed to check user:', error)
         return null
       }
-    },
-    async fetchAndDisplayUsers() {
-      try {
-        const users = await fetchUsers()
-        this.users = users // Stocker les utilisateurs récupérés pour affichage
-      } catch (error) {
-        console.error('Failed to fetch users:', error)
-      }
     }
-  },
-  mounted() {
-    this.fetchAndDisplayUsers() // Récupérer et afficher les utilisateurs lors du montage du composant
   }
 }
 </script>
@@ -94,9 +83,7 @@ export default {
         <button type="submit" class="btn btn-primary">Login</button>
       </div>
     </form>
-    <ul>
-      <li v-for="user in users" :key="user.id">{{ user.username }} - {{ user.email }}</li>
-    </ul>
+
     <!-- Liste pour afficher les utilisateurs -->
     <div v-if="userDetails">
       <h3>User Details</h3>
