@@ -1,7 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { BFormSelect } from 'bootstrap-vue-next'
 import HoursWorkedChart from '@/components/HoursWorkedChart.vue'
 import DaysWorkedChart from '@/components/DaysWorkedChart.vue'
 import AvgHoursWorkedChart from '@/components/AvgHoursWorkedChart.vue'
