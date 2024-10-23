@@ -9,7 +9,8 @@ import {
   addWorkingTime
 } from '../repository/WorkingTimeRepository'
 
-const userId = ref(1)
+const route = useRoute()
+const userId = ref(route.params.userId) // Récupérer l'ID de l'utilisateur à partir des paramètres de la route
 const workingTimes = ref([])
 const isCreateModalVisible = ref(false)
 const isEditModalVisible = ref(false)
@@ -113,13 +114,10 @@ const updateAWorkingTime = async () => {
 }
 
 onMounted(async () => {
-  const route = useRoute()
-  if (route.params.userID) {
-    userId.value = route.params.userID
-  }
   await fetchWorkingTimes()
 })
 </script>
+
 <template>
   <div class="container">
     <h1>Working Times</h1>
