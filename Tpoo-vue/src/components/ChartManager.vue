@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { BFormSelect } from 'bootstrap-vue-next'
 import HoursWorkedChart from '@/components/HoursWorkedChart.vue'
 import DaysWorkedChart from '@/components/DaysWorkedChart.vue'
 import AvgHoursWorkedChart from '@/components/AvgHoursWorkedChart.vue'
@@ -22,11 +23,10 @@ const currentChartComponent = computed(() => {
 
 <template>
   <div>
-    <h2>My Chart Manager</h2>
+    <h2>Charts Manager</h2>
 
     <!-- Select for choosing dataset -->
-    <label for="data-type">Select Data Type:</label>
-    <select v-model="selectedData" id="data-type">
+    <select v-model="selectedData" class="form-select" id="data-type">
       <option value="hoursWorked">Hours Worked</option>
       <option value="daysWorked">Days Worked</option>
       <option value="avgHoursWorked">Average Hours Worked</option>
