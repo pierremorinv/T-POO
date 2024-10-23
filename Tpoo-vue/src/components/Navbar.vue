@@ -1,99 +1,75 @@
 <template>
-  <nav class="navbar navbar-expand-lg w-100 m-0">
-    <div class="container-fluid">
-      <!-- Titre de bienvenue à gauche -->
-      <a class="navbar-brand" href="#">Welcome {{ username }}</a>
-
-      <!-- Bouton burger pour mobile -->
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarNav"
-        aria-controls="navbarNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <!-- Menu des pages -->
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item">
-            <RouterLink class="nav-link" to="/user">User</RouterLink>
-          </li>
-          <li class="nav-item">
-            <RouterLink class="nav-link" to="/chartManager">Charts Manager</RouterLink>
-          </li>
-          <li class="nav-item">
-            <RouterLink class="nav-link" to="/workingTimes">WorkingTimes</RouterLink>
-          </li>
-          <li class="nav-item">
-            <RouterLink class="nav-link" to="/clock">Clocks Manager</RouterLink>
-          </li>
-        </ul>
-
-        <!-- Icônes à droite -->
-        <div class="d-flex">
-          <a href="#" class="nav-link">
-            <i class="bi bi-exclamation-octagon-fill"></i>
-          </a>
-          <a href="#" class="nav-link">
-            <i class="bi bi-box-arrow-right"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-  </nav>
+<b-navbar toggleable="lg" type="dark" variant="dark">
+<b-navbar-brand href="#">Welcome {{ username }}</b-navbar-brand>
+ 
+    <!-- Bouton du menu burger -->
+<b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
+ 
+    <!-- Les éléments du menu qui apparaissent dans le menu burger -->
+<b-collapse id="nav-collapse" is-nav>
+<b-navbar-nav>
+<b-nav-item to="/user">User</b-nav-item>
+<b-nav-item to="/chartManager">Charts Manager</b-nav-item>
+<b-nav-item to="/workingTimes">Working Times</b-nav-item>
+<b-nav-item to="/clock">Clocks Manager</b-nav-item>
+<b-nav-item href="#" class="nav-link">
+<i class="bi bi-exclamation-octagon-fill"></i>
+</b-nav-item>
+<b-nav-item href="#" class="nav-link">
+<i class="bi bi-box-arrow-right"></i>
+</b-nav-item>
+</b-navbar-nav>
+</b-collapse>
+</b-navbar>
 </template>
-
+ 
 <script>
-import 'bootstrap-icons/font/bootstrap-icons.css'
+import { BNavbar, BNavbarBrand, BNavbarToggle, BCollapse, BNavbarNav, BNavItem } from 'bootstrap-vue-next';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+ 
 export default {
   name: 'NavBar',
+  components: {
+    BNavbar,
+    BNavbarBrand,
+    BNavbarToggle,
+    BCollapse,
+    BNavbarNav,
+    BNavItem
+  },
   data() {
     return {
       username: 'Username' // Remplacer par le user qui sera connecté
-    }
+    };
   }
-}
+};
 </script>
-
+ 
 <style scoped>
-/* Styles de base de la navbar */
 .navbar {
-  background-color: #343a40;
+  background-color: #4b4d4f; /* Couleur de fond de la barre de navigation */
 }
-
-/* Liens de navigation */
+ 
 .navbar .nav-link {
-  color: white;
-  margin-right: 20px;
+  color: white; /* Couleur des liens de navigation */
+  margin-right: 20px; /* Espacement entre les liens */
 }
-
-/* Marque et icônes */
+ 
 .navbar-brand,
 .navbar .bi-exclamation-octagon-fill,
 .navbar .bi-box-arrow-right {
-  color: white !important;
-  font-size: 1.5rem; /* Taille des icônes */
+  color: white !important; /* Couleur des icônes et du titre */
+  font-size: 1.5rem; /* Ajuste la taille des icônes ici */
 }
-
-/* Activer la couleur verte lorsqu'un lien est actif */
+ 
+/* Couleur pour le lien actif */
 .navbar .router-link-active {
   color: #009951 !important;
 }
-
-/* Cacher les icônes sur mobile pour les centrer dans la navbar */
-@media (max-width: 992px) {
-  .navbar .d-flex {
-    justify-content: center;
-    margin-top: 10px;
-  }
-
-  .navbar .nav-link {
-    margin-right: 0; /* Éviter trop d'espacement sur mobile */
-  }
+ 
+/* Styles supplémentaires pour le bouton du menu burger */
+.navbar-toggler {
+  border: none; /* Suppression de la bordure du bouton burger */
 }
 </style>
+has context menu
