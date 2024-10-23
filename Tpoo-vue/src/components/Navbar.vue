@@ -12,6 +12,7 @@
         <b-nav-item to="/chartManager" class="mx-3">Charts Manager</b-nav-item>
         <b-nav-item to="/workingTimes" class="mx-3">Working Times</b-nav-item>
         <b-nav-item to="/clock" class="mx-3">Clocks Manager</b-nav-item>
+             <b-nav-item to="/LoginForm" class="mx-3">Login</b-nav-item>
         <b-nav-item href="#" class="nav-link mx-3">
           <i class="bi bi-exclamation-octagon-fill"></i>
         </b-nav-item>

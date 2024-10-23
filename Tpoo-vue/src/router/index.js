@@ -22,6 +22,11 @@ const router = createRouter({
       path: '/clock/:userId',
       name: 'ClockManager',
       component: () => import('../components/ClockManager.vue')
+    },
+    {
+    path: '/LoginForm',
+          name: 'LoginForm',
+          component: () => import('../components/LoginForm.vue')
     }
   ]
 })

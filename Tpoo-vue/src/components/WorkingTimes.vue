@@ -9,7 +9,7 @@ import {
   addWorkingTime
 } from '../repository/WorkingTimeRepository'
 
-const userId = ref(3)
+const userId = ref(1)
 const workingTimes = ref([])
 const isCreateModalVisible = ref(false)
 const isEditModalVisible = ref(false)
@@ -180,12 +180,19 @@ onMounted(async () => {
       </div>
     </b-modal>
 
-    <b-table class="dark-table text-center mt-3" striped hover :items="workingTimes" :fields="fields">
+    <b-table
+      class="dark-table text-center mt-3"
+      striped
+      hover
+      :items="workingTimes"
+      :fields="fields"
+    >
       <template #cell(actions)="data">
         <div class="d-flex align-items-center justify-content-center">
           <b-button class="m-1" size="sm" @click="showEditModal(data.item)">Edit</b-button>
           <b-button class="m-1" size="sm" variant="danger" @click="handleDelete(data.item.id)"
-            >Delete</b-button>
+            >Delete</b-button
+          >
         </div>
       </template>
     </b-table>
@@ -224,4 +231,3 @@ h1 {
   border-color: #6c757d; /* Gray borders to blend with the table */
 }
 </style>
-
