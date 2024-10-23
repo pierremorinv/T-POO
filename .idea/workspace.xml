@@ -5,6 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="dfc63f1e-8a41-4190-bb5f-f56b40e736be" name="Changes" comment="">
+<<<<<<< Updated upstream
       <change afterPath="$PROJECT_DIR$/.env.mobile" afterDir="false" />
       <change afterPath="$PROJECT_DIR$/Tpoo-vue/.dockerignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
@@ -18,6 +19,19 @@
       <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tpoo/config/dev.exs" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/config/dev.exs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tpoo/lib/tpoo_web/endpoint.ex" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/lib/tpoo_web/endpoint.ex" afterDir="false" />
+=======
+      <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tpoo-vue/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/Tpoo-vue/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tpoo-vue/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tpoo-vue/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tpoo-vue/src-cordova/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tpoo-vue/src-cordova/config.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tpoo-vue/src-cordova/www/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tpoo-vue/src/components/User.vue" beforeDir="false" afterPath="$PROJECT_DIR$/Tpoo-vue/src/components/User.vue" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tpoo-vue/src/repository/UserRepository.js" beforeDir="false" afterPath="$PROJECT_DIR$/Tpoo-vue/src/repository/UserRepository.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tpoo-vue/vue.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/Tpoo-vue/vue.config.js" afterDir="false" />
+>>>>>>> Stashed changes
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

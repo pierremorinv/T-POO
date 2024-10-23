@@ -29,18 +29,6 @@ async function loadUsers() {
   }
 }
 
-// Chargement des utilisateurs avec des données fictives
-// async function loadUsers() {
-//   const userData = [
-//     { id: 1, username: 'JohnDoe', email: 'john@example.com' },
-//     { id: 2, username: 'JaneSmith', email: 'jane@example.com' },
-//     { id: 3, username: 'AlexBrown', email: 'alex@example.com' }
-//   ];
-  
-//   users.splice(0, users.length, ...userData);
-// }
-
-
 // Création d'un nouvel utilisateur
 async function create() {
   if (first.value && last.value) {
@@ -157,7 +145,6 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-/* Utilisation de Flexbox pour séparer la page en deux colonnes */
 .user-management {
   display: flex;
   gap: 20px;
@@ -224,7 +211,7 @@ onMounted(async () => {
   border-bottom: 1px solid #dee2e6;
 }
 
-/* Ajustements globaux pour le style */
+/* Adjustments for input and tables */
 input {
   display: block;
   margin-bottom: 10px;
@@ -246,7 +233,7 @@ td {
   border: 1px solid #3d3a3a;
   padding: 8px;
   text-align: left;
-  color: white; /* Le texte dans les cellules sera en blanc */
+  color: white;
 }
 
 th {
@@ -265,5 +252,20 @@ th {
 button {
   margin-right: 5px;
 }
-</style>
 
+/* Mobile View */
+@media (max-width: 768px) {
+  .user-management {
+    flex-direction: column;
+  }
+
+  .user-table,
+  .user-form {
+    width: 100%;
+  }
+
+  .user-table-wrapper {
+    overflow-x: auto;
+  }
+} 
+</style>

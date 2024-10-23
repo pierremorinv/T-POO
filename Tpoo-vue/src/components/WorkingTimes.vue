@@ -180,13 +180,12 @@ onMounted(async () => {
       </div>
     </b-modal>
 
-    <b-table class="text-center mt-3" striped hover :items="workingTimes" :fields="fields">
+    <b-table class="dark-table text-center mt-3" striped hover :items="workingTimes" :fields="fields">
       <template #cell(actions)="data">
         <div class="d-flex align-items-center justify-content-center">
           <b-button class="m-1" size="sm" @click="showEditModal(data.item)">Edit</b-button>
           <b-button class="m-1" size="sm" variant="danger" @click="handleDelete(data.item.id)"
-            >Delete</b-button
-          >
+            >Delete</b-button>
         </div>
       </template>
     </b-table>
@@ -201,4 +200,28 @@ onMounted(async () => {
 h1 {
   text-align: center;
 }
+
+.dark-table {
+  background-color: #343a40; /* Dark background */
+  color: #f8f9fa; /* Light text for contrast */
+}
+
+.dark-table tbody tr:nth-child(odd) {
+  background-color: #495057; /* Darker gray for odd rows */
+}
+
+.dark-table tbody tr:nth-child(even) {
+  background-color: #6c757d; /* Lighter gray for even rows */
+}
+
+.dark-table thead {
+  background-color: #212529; /* Very dark gray for the header */
+  color: #fff; /* White text for header */
+}
+
+.dark-table th,
+.dark-table td {
+  border-color: #6c757d; /* Gray borders to blend with the table */
+}
 </style>
+
