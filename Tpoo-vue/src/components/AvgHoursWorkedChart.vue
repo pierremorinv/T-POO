@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import { Bar, Line, Pie, Radar } from 'vue-chartjs'
+import { Bar, Line, Radar } from 'vue-chartjs'
 import {
   Chart as ChartJS,
   Title,
@@ -51,8 +51,6 @@ const chartComponent = computed(() => {
   switch (selectedChartType.value) {
     case 'Line':
       return Line
-    case 'Pie':
-      return Pie
     case 'Radar':
       return Radar
     default:
@@ -127,7 +125,7 @@ function updateChartData(data) {
 
   <!-- Sélecteur pour changer le type de graphique -->
   <label for="chartType">Choose Chart Type: </label>
-  <select v-model="selectedChartType" id="chartType">
+  <select v-model="selectedChartType" class="form-select" id="chartType">
     <option v-for="type in chartTypes" :key="type" :value="type">{{ type }}</option>
   </select>
 

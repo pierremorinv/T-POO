@@ -12,5 +12,9 @@ export default defineConfig({
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
-  }
+  },
+  build: {
+      outDir: './src-cordova/www/index.html', // Répertoire où Vite générera le build
+      emptyOutDir: true // Nettoie le répertoire de destination avant le build
+    }
 })

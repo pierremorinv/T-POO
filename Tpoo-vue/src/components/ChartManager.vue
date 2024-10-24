@@ -22,11 +22,10 @@ const currentChartComponent = computed(() => {
 
 <template>
   <div>
-    <h2>My Chart Manager</h2>
+    <h2>Charts Manager</h2>
 
     <!-- Select for choosing dataset -->
-    <label for="data-type">Select Data Type:</label>
-    <select v-model="selectedData" id="data-type">
+    <select v-model="selectedData" class="form-select" id="data-type">
       <option value="hoursWorked">Hours Worked</option>
       <option value="daysWorked">Days Worked</option>
       <option value="avgHoursWorked">Average Hours Worked</option>

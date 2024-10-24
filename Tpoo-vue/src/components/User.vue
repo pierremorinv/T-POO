@@ -29,16 +29,7 @@ async function loadUsers() {
   }
 }
 
-// Chargement des utilisateurs avec des données fictives
-// async function loadUsers() {
-//   const userData = [
-//     { id: 1, username: 'JohnDoe', email: 'john@example.com' },
-//     { id: 2, username: 'JaneSmith', email: 'jane@example.com' },
-//     { id: 3, username: 'AlexBrown', email: 'alex@example.com' }
-//   ];
-  
-//   users.splice(0, users.length, ...userData);
-// }
+
 
 
 // Création d'un nouvel utilisateur
@@ -86,7 +77,7 @@ async function update() {
 // Chargement des utilisateurs au montage du composant
 onMounted(async () => {
   await loadUsers();
-  const loggedInUserId = '3'; 
+  const loggedInUserId = '1';
   connectedUser.value = await fetchUserById(loggedInUserId);
 });
 </script>
@@ -111,8 +102,16 @@ onMounted(async () => {
               <td>{{ user.username }}</td>
               <td>{{ user.email }}</td>
               <td>
-                <button class="btn custom-edit-btn" @click="openModal(user)">Modifier</button>
-                <button class="btn custom-delete-btn" @click="() => { del(user.id); }">Supprimer</button>
+                <!-- Bouton "Modifier" avec l'icône de crayon -->
+                <button class="btn custom-edit-btn" @click="openModal(user)">
+                  <i class="bi bi-pencil-fill"></i>
+                </button>
+
+<!-- Bouton "Supprimer" avec l'icône de poubelle -->
+                <button class="btn custom-delete-btn" @click="() => { del(user.id); }">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+
               </td>
             </tr>
           </tbody>
@@ -157,7 +156,6 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-/* Utilisation de Flexbox pour séparer la page en deux colonnes */
 .user-management {
   display: flex;
   gap: 20px;
@@ -201,6 +199,23 @@ onMounted(async () => {
   background-color: #c82333;
 }
 
+.custom-edit-btn, .custom-delete-btn {
+  padding: 5px;
+  border: none;
+  background-color: transparent; /* Pour enlever le fond des boutons */
+  cursor: pointer;
+}
+
+.custom-edit-btn i, .custom-delete-btn i {
+  font-size: 1.2rem; /* Ajustez la taille des icônes ici */
+  color: #007bff; /* Couleur pour le crayon (modifier) */
+}
+
+.custom-delete-btn i {
+  color: #dc3545; /* Couleur pour la poubelle (supprimer) */
+}
+
+
 .custom-create-btn {
   background-color: #007bff;
   color: white;
@@ -224,7 +239,7 @@ onMounted(async () => {
   border-bottom: 1px solid #dee2e6;
 }
 
-/* Ajustements globaux pour le style */
+/* Adjustments for input and tables */
 input {
   display: block;
   margin-bottom: 10px;
@@ -246,7 +261,7 @@ td {
   border: 1px solid #3d3a3a;
   padding: 8px;
   text-align: left;
-  color: white; /* Le texte dans les cellules sera en blanc */
+  color: white;
 }
 
 th {
@@ -265,5 +280,20 @@ th {
 button {
   margin-right: 5px;
 }
-</style>
 
+/* Mobile View */
+@media (max-width: 768px) {
+  .user-management {
+    flex-direction: column;
+  }
+
+  .user-table,
+  .user-form {
+    width: 100%;
+  }
+
+  .user-table-wrapper {
+    overflow-x: auto;
+  }
+} 
+</style>
