@@ -26,7 +26,13 @@ defmodule TpooWeb.TicketController do
 
   # POST /tickets
   def create(conn, %{"ticket" => ticket_params}) do
-    case Accounts.create_ticket(ticket_params) do
+    # Récupérer l'ID de l'utilisateur à partir des informations de la session ou du token
+    user_id = get_current_user_id(conn)
+
+    # Ajouter l'ID de l'utilisateur aux paramètres du ticket
+    ticket_params_with_user = Map.put(ticket_params, "user_id", user_id)
+
+    case Accounts.create_ticket(ticket_params_with_user) do
       {:ok, ticket} ->
         conn
         |> put_status(:created)
@@ -36,9 +42,16 @@ defmodule TpooWeb.TicketController do
       {:error, %Ecto.Changeset{} = changeset} ->
         conn
         |> put_status(:unprocessable_entity)
-        |> put_view(TpooWeb.ChangesetView)  # Mise à jour ici
-        |> render("error.json", changeset: changeset)  # Mise à jour ici
+        |> put_view(TpooWeb.ChangesetView)
+        |> render("error.json", changeset: changeset)
     end
+  end
+
+  # Fonction fictive pour illustrer la récupération de l'ID de l'utilisateur
+  defp get_current_user_id(conn) do
+    # Supposons que tu stockes l'ID de l'utilisateur dans la session ou dans un token JWT
+    # Ici, on retourne une valeur fictive
+    conn.assigns[:current_user].id
   end
 
   # DELETE /tickets/:id

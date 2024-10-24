@@ -35,7 +35,7 @@ defmodule TpooWeb.Router do
     get "/tickets", TicketController, :index
     delete "/tickets/:id", TicketController, :delete
     get "/tickets/:id", TicketController, :show
-    post "/tickets", TicketController, :create
+    post "/tickets/:user_id", TicketController, :create
 
     # Working time routes
     get "/workingtime/:user_id", WorkingtimeController, :index  # Liste toutes les heures de travail d'un utilisateur
