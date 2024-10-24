@@ -334,12 +334,9 @@ defmodule Tpoo.Accounts do
 
 
   def delete_ticket(id) do
-    ticket = Repo.get(Ticket, id)
-
-    if ticket do
-      Repo.delete(ticket)
-    else
-      {:error, :not_found}
+    case Repo.get(Ticket, id) do
+      nil -> {:error, :not_found}
+      ticket -> Repo.delete(ticket)
     end
   end
 

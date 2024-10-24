@@ -7,7 +7,7 @@ defmodule TpooWeb.TicketController do
   action_fallback TpooWeb.FallbackController
   # GET /tickets
   def index(conn, _params) do
-    tickets = Tickets.list_tickets()
+    tickets = Ticket.list_tickets()
     render(conn, "index.json", tickets: tickets)
   end
 
@@ -27,21 +27,23 @@ defmodule TpooWeb.TicketController do
   # POST /tickets
   def create(conn, %{"ticket" => ticket_params}) do
     case Accounts.create_ticket(ticket_params) do
-      {:ok, %Ticket{} = ticket} ->
+      {:ok, ticket} ->
         conn
         |> put_status(:created)
+        |> put_resp_header("location", Routes.ticket_path(conn, :show, ticket))
         |> render("show.json", ticket: ticket)
 
       {:error, %Ecto.Changeset{} = changeset} ->
         conn
         |> put_status(:unprocessable_entity)
-        |> render(TpooWeb.ChangesetView, "error.json", changeset: changeset)
+        |> put_view(TpooWeb.ChangesetView)  # Mise à jour ici
+        |> render("error.json", changeset: changeset)  # Mise à jour ici
     end
   end
 
   # DELETE /tickets/:id
   def delete(conn, %{"id" => id}) do
-    case Tickets.delete_ticket(id) do
+    case Ticket.delete_ticket(id) do
       {:ok, %Ticket{}} ->
         send_resp(conn, :no_content, "")
 
