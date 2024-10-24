@@ -21,6 +21,24 @@
         </b-nav-item>
       </b-navbar-nav>
     </b-collapse>
+
+    <!-- Modale pour signaler un problème -->
+    <b-modal v-model="showReportModal" title="Signaler un problème" hide-footer>
+      <div>
+        <b-form-group label="Objet du problème">
+          <b-form-input v-model="problemSubject" placeholder="Entrez l'objet du problème"></b-form-input>
+        </b-form-group>
+
+        <b-form-group label="Informations supplémentaires">
+          <b-form-textarea v-model="problemDetails" placeholder="Décrivez le problème ici" rows="3"></b-form-textarea>
+        </b-form-group>
+      </div>
+
+      <div class="d-flex justify-content-end mt-3">
+        <b-button variant="secondary" @click="closeReportModal">Annuler</b-button>
+        <b-button variant="primary" class="ml-2" @click="submitReport">Envoyer</b-button>
+      </div>
+    </b-modal>
   </b-navbar>
 </template>
  
@@ -36,7 +54,12 @@ export default {
     BNavbarToggle,
     BCollapse,
     BNavbarNav,
-    BNavItem
+    BNavItem,
+    BModal,
+    BFormGroup,
+    BFormInput,
+    BFormTextarea,
+    BButton
   },
   data() {
     return {
@@ -71,4 +94,10 @@ export default {
 .custom-navbar .navbar-toggler {
   border: none; /* Suppression de la bordure du bouton burger */
 }
+
+.modal-title {
+  font-weight: bold;
+  color: white;
+}
+
 </style>

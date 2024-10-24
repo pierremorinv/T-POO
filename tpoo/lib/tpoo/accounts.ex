@@ -313,4 +313,34 @@ defmodule Tpoo.Accounts do
     Repo.all(from c in Clock, where: c.user_id == ^user_id)
   end
 
+
+  alias Tpoo.Accounts.Ticket
+
+
+  def list_tickets do
+    Repo.all(Ticket)
+  end
+
+  # Récupère un ticket par ID
+  def get_ticket(id) do
+    Repo.get(Ticket, id)
+  end
+
+  def create_ticket(attrs \\ %{}) do
+    %Ticket{}
+    |> Ticket.changeset(attrs)
+    |> Repo.insert()
+  end
+
+
+  def delete_ticket(id) do
+    ticket = Repo.get(Ticket, id)
+
+    if ticket do
+      Repo.delete(ticket)
+    else
+      {:error, :not_found}
+    end
+  end
+
 end
