@@ -4,7 +4,7 @@ import Config
 config :tpoo, Tpoo.Repo,
   username: "postgres",
   password: "postgres",
-  hostname: "db",
+  hostname: "localhost",
   database: "tpoo_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
@@ -19,11 +19,11 @@ config :tpoo, Tpoo.Repo,
 config :tpoo, TpooWeb.Endpoint,
   # Binding to loopback ipv4 address prevents access from other machines.
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
-  http: [ip: {0, 0, 0, 0}, port: 4000],
+  http: [ip: {127, 0, 0, 1}, port: 4000],
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
-  secret_key_base: "2QAU/qaVAsMoIln5X5ke3OnoJJ9mPmBL1KFw+hMdCFpJ8QZ1tcVNUbSxAhGkEvf4",
+  secret_key_base: "kegAXnTq1aMsjCHO9jApEUYO6E/C4MC7rQDgnjZsKAZpK4sks6AAKMi49cbKxmw9",
   watchers: [
     esbuild: {Esbuild, :install_and_run, [:tpoo, ~w(--sourcemap=inline --watch)]},
     tailwind: {Tailwind, :install_and_run, [:tpoo, ~w(--watch)]}

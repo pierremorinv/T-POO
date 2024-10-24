@@ -1,6 +1,5 @@
 defmodule TpooWeb.Endpoint do
   use Phoenix.Endpoint, otp_app: :tpoo
-  plug CORSPlug, origin: ["http://localhost:8080"]
 
   # The session will be stored in the cookie and signed,
   # this means its contents can be read but not tampered with.
@@ -8,7 +7,7 @@ defmodule TpooWeb.Endpoint do
   @session_options [
     store: :cookie,
     key: "_tpoo_key",
-    signing_salt: "yKHGAF1r",
+    signing_salt: "ZgOerVhO",
     same_site: "Lax"
   ]
 

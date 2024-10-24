@@ -1,5 +1,8 @@
 import Config
 
+# Only in tests, remove the complexity from the password hashing algorithm
+config :pbkdf2_elixir, :rounds, 1
+
 # Configure your database
 #
 # The MIX_TEST_PARTITION environment variable can be used
@@ -17,7 +20,7 @@ config :tpoo, Tpoo.Repo,
 # you can enable the server option below.
 config :tpoo, TpooWeb.Endpoint,
   http: [ip: {127, 0, 0, 1}, port: 4002],
-  secret_key_base: "ab7TPiHzTXyawthOG0DAI68ULbQAJpCvDAik9AVEjbdmOVs62DOPnKgeMlcsEH9w",
+  secret_key_base: "TZnB3zcywYUeIO60w6QgFu3NsWOxuZNqeqLHXV0qCu48DZW7vfV7Cr4rtlFpeXQq",
   server: false
 
 # In test we don't send emails

@@ -4,13 +4,33 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dfc63f1e-8a41-4190-bb5f-f56b40e736be" name="Changes" comment="">
+    <list default="true" id="dfc63f1e-8a41-4190-bb5f-f56b40e736be" name="Changes" comment="Réécriture de ClockManager">
+      <change afterPath="$PROJECT_DIR$/Tpoo-vue/src/axios.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Tpoo-vue/src/components/Auth.vue" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tpoo/lib/tpoo_web/live/user_auth.ex" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tpoo/priv/repo/migrations/20241017130933_create_roles.exs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Tpoo-vue/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tpoo-vue/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Tpoo-vue/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/Tpoo-vue/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Tpoo-vue/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/Tpoo-vue/package.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Tpoo-vue/src/App.vue" beforeDir="false" afterPath="$PROJECT_DIR$/Tpoo-vue/src/App.vue" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Tpoo-vue/src/router/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/Tpoo-vue/src/router/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tpoo/config/dev.exs" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/config/dev.exs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/config/config.exs" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/config/config.exs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/config/test.exs" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/config/test.exs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/lib/tpoo/accounts.ex" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/lib/tpoo/accounts.ex" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/lib/tpoo/accounts/user.ex" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/lib/tpoo/accounts/user.ex" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/lib/tpoo/user.ex" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/lib/tpoo_web/components/layouts/root.html.heex" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/lib/tpoo_web/components/layouts/root.html.heex" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/lib/tpoo_web/controllers/user_controller.ex" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/lib/tpoo_web/controllers/user_controller.ex" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/lib/tpoo_web/router.ex" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/lib/tpoo_web/router.ex" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/mix.exs" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/mix.exs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/priv/repo/migrations/20241014105218_createUser.exs" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/priv/repo/migrations/20241014105218_createUser.exs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/test/support/conn_case.ex" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/test/support/conn_case.ex" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/test/support/fixtures/accounts_fixtures.ex" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/test/support/fixtures/accounts_fixtures.ex" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tpoo/test/tpoo/accounts_test.exs" beforeDir="false" afterPath="$PROJECT_DIR$/tpoo/test/tpoo/accounts_test.exs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,6 +39,14 @@
   </component>
   <component name="ComposerSettings">
     <execution />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+        <option value="Vue Composition API Component" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -36,28 +64,45 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.go.formatter.settings.were.checked": "true",
-    "RunOnceActivity.go.migrated.go.modules.settings": "true",
-    "WebServerToolWindowFactoryState": "false",
-    "git-widget-placeholder": "main",
-    "go.import.settings.migrated": "true",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Debor/OneDrive/Bureau/EPITECH/2024/Projets/T-POO-700-BDX_3",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2024.2.3\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.formatter.settings.were.checked&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.migrated.go.modules.settings&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;auth&quot;,
+    &quot;go.import.settings.migrated&quot;: &quot;true&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Debor/OneDrive/Bureau/EPITECH/2024/Boostraps/T-POO-700/theme05_AUTH&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.externalTools&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Program Files\\JetBrains\\IntelliJ IDEA 2024.2.3\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;vue.recent.templates&quot;: [
+      &quot;Vue Composition API Component&quot;
+    ]
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Debor\OneDrive\Bureau\EPITECH\2024\Projets\T-POO-700-BDX_3\tpoo\lib\tpoo_web\live" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Debor\OneDrive\Bureau\EPITECH\2024\Projets\T-POO-700-BDX_3\tpoo\lib\tpoo" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration default="true" type="GoApplicationRunConfiguration" factoryName="Go Application">
       <module name="T-POO-700-BDX_3" />
@@ -107,13 +152,41 @@
       <workItem from="1728579155874" duration="35000" />
       <workItem from="1728581952956" duration="37000" />
       <workItem from="1728582000725" duration="1151000" />
+      <workItem from="1729237162192" duration="15023000" />
+      <workItem from="1729591668812" duration="6044000" />
+      <workItem from="1729671931025" duration="673000" />
+      <workItem from="1729688164641" duration="8680000" />
+      <workItem from="1729735876074" duration="2050000" />
+      <workItem from="1729745425958" duration="301000" />
+      <workItem from="1729745939242" duration="446000" />
+      <workItem from="1729746742887" duration="957000" />
+      <workItem from="1729755630060" duration="585000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Réécriture de ClockManager" />
+    <option name="LAST_COMMIT_MESSAGE" value="Réécriture de ClockManager" />
+  </component>
   <component name="VgoProject">
     <settings-migrated>true</settings-migrated>
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/Tpoo-vue/src/App.vue</url>
+          <line>36</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

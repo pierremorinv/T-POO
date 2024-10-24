@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
-import { fetchUserById } from './repository/UserRepository' 
+import { fetchUserById } from './repository/UserRepository'
 
 const connectedUser = ref({ username: '', email: '' });
 
@@ -12,9 +12,9 @@ onMounted(async () => {
 
     // Vérification que l'utilisateur existe et qu'il a bien les propriétés attendues
     if (user && user.data) {
-      connectedUser.value = { 
-        username: user.data.username, 
-        email: user.data.email 
+      connectedUser.value = {
+        username: user.data.username,
+        email: user.data.email
       }; // Mise à jour des données
       console.log('Utilisateur récupéré :', connectedUser.value);
     } else {
@@ -29,7 +29,6 @@ onMounted(async () => {
 
 <template>
   <header>
-
     <div class="nav-wrapper">
       <nav>
         <RouterLink to="/">Home</RouterLink>
