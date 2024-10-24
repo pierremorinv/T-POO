@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { Bar, Line, Radar } from 'vue-chartjs'
 import {
   Chart as ChartJS,
@@ -43,7 +43,7 @@ const props = defineProps({
 })
 
 // Les types de graphiques disponibles
-const chartTypes = ['Bar', 'Line', 'Pie', 'Radar']
+const chartTypes = ['Bar', 'Line', 'Radar']
 const selectedChartType = ref('Bar') // Type de graphique par défaut
 
 // Composant dynamique selon le type de graphique sélectionné
@@ -77,12 +77,6 @@ const chartOptions = {
   maintainAspectRatio: true
 }
 
-// Fonction exécutée lorsque le composant est monté
-onMounted(async () => {
-  const data = await getWorkingTimes(props.userId)
-  updateChartData(data)
-})
-
 // Fonction pour mettre à jour les données du graphique
 function updateChartData(data) {
   const daysWorkedPerMonth = {}
@@ -111,11 +105,36 @@ function updateChartData(data) {
 
   console.log('Données mises à jour:', chartData.value)
 }
+
+// Fonction pour récupérer les données de travail de l'utilisateur
+async function fetchUserData(userId) {
+  try {
+    const data = await getWorkingTimes(userId)
+    updateChartData(data)
+  } catch (error) {
+    console.error('Erreur lors de la récupération des données:', error)
+  }
+}
+
+// Récupération des données lors du montage initial
+onMounted(async () => {
+  if (props.userId) {
+    await fetchUserData(props.userId)
+  }
+})
+
+// Surveiller les changements de l'ID utilisateur
+watch(
+  () => props.userId,
+  async (newUserId) => {
+    if (newUserId) {
+      await fetchUserData(newUserId)
+    }
+  }
+)
 </script>
 
 <template>
-  <h3>Days Worked</h3>
-
   <!-- Sélecteur pour changer le type de graphique -->
   <label for="chartType">Choose Chart Type: </label>
   <select v-model="selectedChartType" class="form-select" id="chartType">

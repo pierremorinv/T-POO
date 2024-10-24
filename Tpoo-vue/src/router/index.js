@@ -9,7 +9,7 @@ const router = createRouter({
       component: () => import('../components/User.vue')
     },
     {
-      path: '/chartManager/:userId',
+      path: '/chartManager',
       name: 'ChartManager',
       component: ChartManager
     },

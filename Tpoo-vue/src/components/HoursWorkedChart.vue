@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { Bar, Line, Pie, Radar } from 'vue-chartjs'
 import {
   Chart as ChartJS,
@@ -34,6 +34,7 @@ ChartJS.register(
   Filler
 )
 
+// Props pour recevoir l'ID utilisateur
 const props = defineProps({
   userId: {
     type: Number,
@@ -45,6 +46,7 @@ const props = defineProps({
 const chartTypes = ['Bar', 'Line', 'Pie', 'Radar']
 const selectedChartType = ref('Bar') // Type de graphique par défaut
 
+// Composant dynamique selon le type de graphique sélectionné
 const chartComponent = computed(() => {
   switch (selectedChartType.value) {
     case 'Line':
@@ -58,6 +60,7 @@ const chartComponent = computed(() => {
   }
 })
 
+// Données du graphique
 const chartData = ref({
   labels: [],
   datasets: [
@@ -70,27 +73,20 @@ const chartData = ref({
   ]
 })
 
+// Options du graphique
 const chartOptions = {
   responsive: true,
   maintainAspectRatio: true
 }
 
-onMounted(async () => {
-  try {
-    const data = await getWorkingTimes(props.userId)
-    updateChartData(data)
-  } catch (error) {
-    console.error('Erreur lors de la récupération des données:', error)
-  }
-})
-
+// Fonction pour mettre à jour les données du graphique
 function updateChartData(data) {
   const hoursByMonth = {}
 
   data.forEach((item) => {
     const start = new Date(item.start)
     const end = new Date(item.end)
-    const hoursWorked = (end - start) / (1000 * 60 * 60)
+    const hoursWorked = (end - start) / (1000 * 60 * 60) // Calcul des heures travaillées
     const month = start.toLocaleString('default', { month: 'long' })
 
     if (hoursByMonth[month]) {
@@ -114,11 +110,36 @@ function updateChartData(data) {
 
   console.log('Mise à jour des données du graphique:', chartData.value)
 }
+
+// Fonction pour récupérer les données de travail de l'utilisateur
+async function fetchUserData(userId) {
+  try {
+    const data = await getWorkingTimes(userId)
+    updateChartData(data)
+  } catch (error) {
+    console.error('Erreur lors de la récupération des données:', error)
+  }
+}
+
+// Récupération des données lors du montage initial
+onMounted(async () => {
+  if (props.userId) {
+    await fetchUserData(props.userId)
+  }
+})
+
+// Surveiller les changements de l'ID utilisateur
+watch(
+  () => props.userId,
+  async (newUserId) => {
+    if (newUserId) {
+      await fetchUserData(newUserId)
+    }
+  }
+)
 </script>
 
 <template>
-  <h3>Hours Worked</h3>
-
   <!-- Sélecteur pour changer le type de graphique -->
   <label for="chartType">Choose Chart Type: </label>
   <select v-model="selectedChartType" class="form-select" id="chartType">

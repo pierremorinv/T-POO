@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { Bar, Line, Radar } from 'vue-chartjs'
 import {
   Chart as ChartJS,
@@ -77,12 +77,6 @@ const chartOptions = {
   maintainAspectRatio: true
 }
 
-// Fonction exécutée lorsque le composant est monté
-onMounted(async () => {
-  const data = await getWorkingTimes(props.userId)
-  updateChartData(data)
-})
-
 // Fonction pour mettre à jour les données du graphique
 function updateChartData(data) {
   const avgHoursByMonth = {}
@@ -118,11 +112,32 @@ function updateChartData(data) {
 
   console.log('Données mises à jour:', chartData.value)
 }
+
+// Fonction pour récupérer les données d'utilisateur
+async function fetchUserData(userId) {
+  const data = await getWorkingTimes(userId)
+  updateChartData(data)
+}
+
+// Récupérer les données lors du montage initial
+onMounted(async () => {
+  if (props.userId) {
+    await fetchUserData(props.userId)
+  }
+})
+
+// Surveiller les changements d'ID utilisateur et mettre à jour les données en conséquence
+watch(
+  () => props.userId,
+  async (newUserId) => {
+    if (newUserId) {
+      await fetchUserData(newUserId)
+    }
+  }
+)
 </script>
 
 <template>
-  <h3>Average Hours Worked per Day</h3>
-
   <!-- Sélecteur pour changer le type de graphique -->
   <label for="chartType">Choose Chart Type: </label>
   <select v-model="selectedChartType" class="form-select" id="chartType">
