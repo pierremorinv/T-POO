@@ -1,6 +1,69 @@
+<script>
+import { fetchUsers, fetchUserById } from '../repository/UserRepository'
+import { useRouter } from 'vue-router'
+
+export default {
+  data() {
+    return {
+      email: '',
+      username: '',
+      errorMessage: '', // Propriété pour stocker le message d'erreur
+      users: [], // Propriété pour stocker la liste des utilisateurs
+      userDetails: null // Propriété pour stocker les détails de l'utilisateur connecté
+    }
+  },
+  setup() {
+    const router = useRouter()
+    return { router }
+  },
+  methods: {
+    async onSubmit() {
+      try {
+        const userId = await this.checkUser(this.username, this.email)
+        if (userId) {
+          this.errorMessage = '' // Réinitialiser le message d'erreur en cas de succès
+          const userDetails = await fetchUserById(userId) // Récupérer les détails de l'utilisateur
+          this.userDetails = userDetails // Stocker les détails de l'utilisateur
+          this.router.push({ name: 'workingTimes', params: { userId } }) // Rediriger vers WorkingTimes avec l'ID de l'utilisateur
+        } else {
+          this.errorMessage = 'Invalid username or email' // Définir le message d'erreur
+        }
+      } catch (error) {
+        console.error('Error during login:', error)
+        this.errorMessage = 'An error occurred. Please try again.' // Définir le message d'erreur en cas d'exception
+      }
+    },
+    async checkUser(username, email) {
+      try {
+        const users = await fetchUsers()
+        this.users = users // Stocker les utilisateurs récupérés pour affichage
+        const user = users.find((user) => user.username === username && user.email === email)
+        return user ? user.id : null // Retourne l'ID de l'utilisateur si trouvé, sinon null
+      } catch (error) {
+        console.error('Failed to check user:', error)
+        return null
+      }
+    }
+  }
+}
+</script>
+
 <template>
   <div class="container mt-5">
-    <form @submit.prevent="onSubmit">
+    <form class="form" @submit.prevent="onSubmit">
+      <div v-if="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+      <!-- Div pour afficher le message d'erreur -->
+      <div class="form-group">
+        <label for="exampleInputUsername">Username</label>
+        <input
+          type="text"
+          class="form-control"
+          id="exampleInputUsername"
+          v-model="username"
+          placeholder="Enter username"
+          required
+        />
+      </div>
       <div class="form-group">
         <label for="exampleInputEmail1">Email address</label>
         <input
@@ -16,39 +79,29 @@
           We'll never share your email with anyone else.
         </small>
       </div>
-      <div class="form-group">
-        <label for="exampleInputPassword1">Password</label>
-        <input
-          type="password"
-          class="form-control"
-          id="exampleInputPassword1"
-          v-model="password"
-          placeholder="Password"
-          required
-        />
+      <div class="mt-4 text-end">
+        <button type="submit" class="btn btn-primary">Login</button>
       </div>
-      <button type="submit" class="btn btn-primary">Login</button>
     </form>
+
+    <!-- Liste pour afficher les utilisateurs -->
+    <div v-if="userDetails">
+      <h3>User Details</h3>
+      <p>ID: {{ userDetails.id }}</p>
+      <p>Username: {{ userDetails.username }}</p>
+      <p>Email: {{ userDetails.email }}</p>
+      <!-- Afficher d'autres détails de l'utilisateur ici -->
+    </div>
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      email: '',
-      password: ''
-    }
-  },
-  methods: {
-    onSubmit() {
-      // Logique de connexion ici
-      alert(`Email: ${this.email}, Password: ${this.password}`)
-    }
-  }
-}
-</script>
-
 <style>
-/* Ajoutez ici les styles si nécessaire */
+.form {
+  background-color: #484848;
+  padding: 5%;
+  border-radius: 15px;
+}
+.alert-danger {
+  color: red;
+}
 </style>

@@ -33,6 +33,7 @@ defmodule TpooWeb.TicketController do
     ticket_params_with_user = Map.put(ticket_params, "user_id", user_id)
 
     case Accounts.create_ticket(ticket_params_with_user) do
+
       {:ok, ticket} ->
         conn
         |> put_status(:created)
@@ -42,6 +43,7 @@ defmodule TpooWeb.TicketController do
       {:error, %Ecto.Changeset{} = changeset} ->
         conn
         |> put_status(:unprocessable_entity)
+
         |> put_view(TpooWeb.ChangesetView)
         |> render("error.json", changeset: changeset)
     end
@@ -53,7 +55,6 @@ defmodule TpooWeb.TicketController do
     # Ici, on retourne une valeur fictive
     conn.assigns[:current_user].id
   end
-
   # DELETE /tickets/:id
   def delete(conn, %{"id" => id}) do
     case Ticket.delete_ticket(id) do

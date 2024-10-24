@@ -326,6 +326,7 @@ defmodule Tpoo.Accounts do
     Repo.get(Ticket, id)
   end
 
+
   def create_ticket(user_id, attrs \\ %{}) do
     %Ticket{}
     |> Ticket.changeset(Map.put(attrs, "user_id", user_id))
