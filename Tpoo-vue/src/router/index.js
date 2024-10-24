@@ -14,7 +14,7 @@ const router = createRouter({
       component: ChartManager
     },
     {
-      path: '/workingTimes/',
+      path: '/workingTimes/:userId',
       name: 'workingTimes',
       component: () => import('../components/WorkingTimes.vue')
     },
@@ -22,6 +22,11 @@ const router = createRouter({
       path: '/clock/:userId',
       name: 'ClockManager',
       component: () => import('../components/ClockManager.vue')
+    },
+    {
+      path: '/LoginForm',
+      name: 'LoginForm',
+      component: () => import('../components/LoginForm.vue')
     }
   ]
 })
