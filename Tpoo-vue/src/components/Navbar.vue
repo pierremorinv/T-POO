@@ -12,9 +12,22 @@
         <b-nav-item :to="`/clock/${userId}`" class="mx-3">Clocks Manager</b-nav-item>
         <b-nav-item :to="`/LoginForm`" class="mx-3">Login</b-nav-item>
         <b-nav-item :to="`/Ticket`" class="mx-3">Ticket</b-nav-item>
-        <b-nav-item href="#" class="nav-link mx-3" @click="showReportModal = true">
+        
+        <!-- Affiche le bouton de signalement uniquement si l'utilisateur est authentifié -->
+        <b-nav-item
+          href="#"
+          v-if="isAuthenticated"
+          class="nav-link mx-3"
+          @click="showReportModal = true"
+        >
           <i class="bi bi-exclamation-octagon-fill"></i>
         </b-nav-item>
+        
+        <!-- Message pour les utilisateurs non authentifiés -->
+        <b-nav-item v-else class="nav-link mx-3" disabled>
+          <i class="bi bi-exclamation-octagon-fill"></i> Signaler un problème (Connectez-vous d'abord)
+        </b-nav-item>
+        
         <b-nav-item :to="`/LoginForm`" class="nav-link mx-3">
           <i class="bi bi-box-arrow-right"></i>
         </b-nav-item>
@@ -63,6 +76,7 @@ import {
 } from 'bootstrap-vue-next';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import { createTicket } from '../repository/TicketRepository';
+import { mapState } from 'vuex'; // Importer pour accéder aux états Vuex
 
 export default {
   name: 'NavBar',
@@ -87,6 +101,9 @@ export default {
       problemSubject: '',
       problemDetails: ''
     };
+  },
+  computed: {
+    ...mapState(['isAuthenticated']), // Accéder à l'état d'authentification du store
   },
   methods: {
     closeReportModal() {
