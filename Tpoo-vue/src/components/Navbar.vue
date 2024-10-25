@@ -26,11 +26,18 @@
     <b-modal v-model="showReportModal" title="Signaler un problème" hide-footer>
       <div>
         <b-form-group label="Objet du problème">
-          <b-form-input v-model="problemSubject" placeholder="Entrez l'objet du problème"></b-form-input>
+          <b-form-input
+            v-model="problemSubject"
+            placeholder="Entrez l'objet du problème"
+          ></b-form-input>
         </b-form-group>
 
         <b-form-group label="Informations supplémentaires">
-          <b-form-textarea v-model="problemDetails" placeholder="Décrivez le problème ici" rows="3"></b-form-textarea>
+          <b-form-textarea
+            v-model="problemDetails"
+            placeholder="Décrivez le problème ici"
+            rows="3"
+          ></b-form-textarea>
         </b-form-group>
       </div>
 
@@ -102,5 +109,4 @@ export default {
   font-weight: bold;
   color: white;
 }
-
 </style>
