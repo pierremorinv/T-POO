@@ -62,11 +62,6 @@ export default {
     BCollapse,
     BNavbarNav,
     BNavItem,
-    BModal,
-    BFormGroup,
-    BFormInput,
-    BFormTextarea,
-    BButton
   },
   data() {
     return {

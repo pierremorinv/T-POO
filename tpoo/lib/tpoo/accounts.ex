@@ -327,11 +327,12 @@ defmodule Tpoo.Accounts do
   end
 
 
-  def create_ticket(user_id, attrs \\ %{}) do
+  def create_ticket(attrs) do
     %Ticket{}
-    |> Ticket.changeset(Map.put(attrs, "user_id", user_id))
+    |> Ticket.changeset(attrs)
     |> Repo.insert()
   end
+
 
 
   def delete_ticket(id) do
@@ -340,5 +341,4 @@ defmodule Tpoo.Accounts do
       ticket -> Repo.delete(ticket)
     end
   end
-
 end

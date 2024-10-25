@@ -33,8 +33,8 @@ defmodule TpooWeb.Router do
     #ticket router
 
     get "/tickets", TicketController, :index
-    delete "/tickets/:id", TicketController, :delete
     get "/tickets/:id", TicketController, :show
+    delete "/tickets/:id", TicketController, :delete
     post "/tickets/:user_id", TicketController, :create
 
 

@@ -1,14 +1,25 @@
 defmodule TpooWeb.TicketController do
   use TpooWeb, :controller
-
   alias Tpoo.Accounts
   alias Tpoo.Accounts.Ticket
 
   action_fallback TpooWeb.FallbackController
+
   # GET /tickets
   def index(conn, _params) do
-    tickets = Ticket.list_tickets()
-    render(conn, "index.json", tickets: tickets)
+    tickets = Accounts.list_tickets()
+    json(conn, %{data: Enum.map(tickets, &ticket_json/1)})
+  end
+
+  def ticket_json(%Ticket{} = ticket) do
+    %{
+      id: ticket.id,
+      objet: ticket.objet,
+      issue: ticket.issue,
+      user_id: ticket.user_id,
+      inserted_at: ticket.inserted_at,
+      updated_at: ticket.updated_at
+    }
   end
 
   # GET /tickets/:id
@@ -24,40 +35,26 @@ defmodule TpooWeb.TicketController do
     end
   end
 
-  # POST /tickets
-  def create(conn, %{"ticket" => ticket_params}) do
-    # Récupérer l'ID de l'utilisateur à partir des informations de la session ou du token
-    user_id = get_current_user_id(conn)
+  def create(conn, %{"ticket" => ticket_params, "user_id" => user_id}) do
+    updated_params = Map.put(ticket_params, "user_id", String.to_integer(user_id))
 
-    # Ajouter l'ID de l'utilisateur aux paramètres du ticket
-    ticket_params_with_user = Map.put(ticket_params, "user_id", user_id)
-
-    case Accounts.create_ticket(ticket_params_with_user) do
-
+    # Change here
+    case Accounts.create_ticket(updated_params) do
       {:ok, ticket} ->
         conn
         |> put_status(:created)
-        |> put_resp_header("location", Routes.ticket_path(conn, :show, ticket))
         |> render("show.json", ticket: ticket)
 
       {:error, %Ecto.Changeset{} = changeset} ->
         conn
         |> put_status(:unprocessable_entity)
-
-        |> put_view(TpooWeb.ChangesetView)
-        |> render("error.json", changeset: changeset)
+        |> render(TpooWeb.ChangesetJSON, "error.json", changeset: changeset)
     end
   end
 
-  # Fonction fictive pour illustrer la récupération de l'ID de l'utilisateur
-  defp get_current_user_id(conn) do
-    # Supposons que tu stockes l'ID de l'utilisateur dans la session ou dans un token JWT
-    # Ici, on retourne une valeur fictive
-    conn.assigns[:current_user].id
-  end
   # DELETE /tickets/:id
   def delete(conn, %{"id" => id}) do
-    case Ticket.delete_ticket(id) do
+    case Accounts.delete_ticket(id) do
       {:ok, %Ticket{}} ->
         send_resp(conn, :no_content, "")
 
