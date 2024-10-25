@@ -30,6 +30,14 @@ defmodule TpooWeb.Router do
     put "/users/:id", UserController, :update
     delete "/users/:id", UserController, :delete
 
+    #ticket router
+
+    get "/tickets", TicketController, :index
+    get "/tickets/:id", TicketController, :show
+    delete "/tickets/:id", TicketController, :delete
+    post "/tickets/:user_id", TicketController, :create
+
+
     # Working time routes
     get "/workingtime/:user_id", WorkingtimeController, :index  # Liste toutes les heures de travail d'un utilisateur
     get "/workingtime/:user_id/:id", WorkingtimeController, :show  # Récupère une heure de travail spécifique
