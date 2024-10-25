@@ -1,4 +1,6 @@
-const path = 'http://10.0.2.2:4000/api/clocks'
+const path = 'http://localhost:4000/api/clocks'
+// mobile = 10.0.2.2
+// web = localhost:4000
 
 // Fonction pour obtenir l'heure actuelle au format HH:mm:ss
 export const getCurrentTime = () => {

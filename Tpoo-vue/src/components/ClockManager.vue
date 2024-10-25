@@ -17,25 +17,55 @@ const statut = ref([]) // Statut
 const message = ref('') // Message d'information
 const error = ref(null) // Message d'erreur
 
-const refresh = () => {
-  if (!clockIn.value) {
-    statut.value.push({ action: 'Aucune période de travail en cours' })
-  } else {
-    const workProgress = `${progress(startDateTime.value, getCurrentTime())} (début: ${startDateTime.value})`
-    statut.value.push({ action: `Temps de travail écoulé, ${workProgress}` })
+// Détecter si l'utilisateur est en ligne ou hors ligne
+const isOnline = ref(navigator.onLine)
+const isOfflineMessage = ref(false) // Affichage du message de hors ligne
+
+// Fonction pour stocker un horodatage dans le localStorage en mode hors ligne
+const storeOfflineClock = (data) => {
+  const offlineClocks = JSON.parse(localStorage.getItem('offlineClocks') || '[]')
+  offlineClocks.push(data)
+  localStorage.setItem('offlineClocks', JSON.stringify(offlineClocks))
+  message.value = 'Pointage sauvegardé en mode hors ligne.' // Message pour le mode hors ligne
+}
+
+// Fonction pour envoyer les horodatages stockés en mode hors ligne dès que l'utilisateur est en ligne
+const syncOfflineData = async () => {
+  const offlineClocks = JSON.parse(localStorage.getItem('offlineClocks') || '[]')
+  for (const data of offlineClocks) {
+    try {
+      await save(data, userId.value)
+      offlineClocks.shift() // Supprime les horodatages envoyés
+      localStorage.setItem('offlineClocks', JSON.stringify(offlineClocks))
+      console.log('Offline clock sent successfully')
+    } catch (error) {
+      console.error('Failed to sync offline clock:', error)
+      break
+    }
   }
 }
 
+// Fonction principale de pointage
 const clock = async () => {
   const time = getCurrentTime()
   const datetime = getCurrentDateTime()
-  try {
-    const data = await save({ time: datetime, status: true }, userId.value)
-    console.log('Clock created successfully')
-    clockData.value.push(data)
-  } catch (error) {
-    console.error('Failed to create clock for this user:', error)
+  const data = { time: datetime, status: true }
+
+  // Vérifier l'état de connexion
+  if (isOnline.value) {
+    try {
+      const response = await save(data, userId.value)
+      console.log('Clock created successfully')
+      clockData.value.push(response)
+      message.value = 'Pointage enregistré avec succès en ligne.' // Message pour le mode en ligne
+    } catch (error) {
+      console.error('Failed to create clock for this user:', error)
+      storeOfflineClock(data) // Stocker en local si l'envoi échoue
+    }
+  } else {
+    storeOfflineClock(data) // Stocke directement en local en cas de hors ligne
   }
+
   if (!clockIn.value) {
     logs.value.push({ action: 'Entrée', time, timestamp: Date.now() })
     startDateTime.value = time
@@ -47,6 +77,17 @@ const clock = async () => {
   }
 }
 
+// Fonction pour rafraîchir le statut de travail
+const refresh = () => {
+  if (!clockIn.value) {
+    statut.value.push({ action: 'Aucune période de travail en cours' })
+  } else {
+    const workProgress = `${progress(startDateTime.value, getCurrentTime())} (début: ${startDateTime.value})`
+    statut.value.push({ action: `Temps de travail écoulé, ${workProgress}` })
+  }
+}
+
+// Calcul du temps écoulé entre deux heures
 const progress = (start, end) => {
   const [startHours, startMinutes, startSeconds] = start.split(':').map(Number)
   const [endHours, endMinutes, endSeconds] = end.split(':').map(Number)
@@ -55,7 +96,6 @@ const progress = (start, end) => {
   let elapsed = endInSeconds - startInSeconds
 
   if (elapsed < 0) {
-    // Cas où l'heure de fin est après minuit le jour suivant
     elapsed += 24 * 3600
   }
 
@@ -68,10 +108,21 @@ const progress = (start, end) => {
 }
 
 // Mettre à jour l'heure actuelle toutes les secondes
-onMounted(async () => {
+onMounted(() => {
   setInterval(() => {
     currentTime.value = getCurrentTime()
   }, 1000)
+
+  // Détecter les changements de connexion et synchroniser les données hors ligne
+  window.addEventListener('online', async () => {
+    isOnline.value = true
+    isOfflineMessage.value = false // Cache le message de mode hors ligne
+    await syncOfflineData() // Synchroniser les données hors ligne
+  })
+  window.addEventListener('offline', () => {
+    isOnline.value = false
+    isOfflineMessage.value = true // Affiche le message de mode hors ligne
+  })
 })
 </script>
 
@@ -80,6 +131,14 @@ onMounted(async () => {
     <!-- Conteneur pour aligner le titre en haut à gauche -->
     <div class="header">
       <h2>Clock Manager</h2>
+    </div>
+
+    <!-- Message d'avertissement pour le mode hors ligne -->
+    <div v-if="isOfflineMessage" class="offline-message">
+      <p>
+        Vous êtes en mode hors ligne. Les données seront synchronisées lorsque la connexion sera
+        rétablie.
+      </p>
     </div>
 
     <!-- Affichage de la date et de l'heure actuelle -->
@@ -93,9 +152,9 @@ onMounted(async () => {
     <!-- Boutons d'entrée et de sortie -->
     <div class="buttons">
       <!-- Bouton pour rafraîchir le statut -->
-      <button @click="refresh" class="btn btn-outline-dark">Statut</button>
+      <button @click="refresh" class="btn btn-secondary">Statut</button>
       <!-- Bouton pour pointer -->
-      <button @click="clock" class="btn btn-outline-dark">Pointer</button>
+      <button @click="clock" class="btn btn-success">Pointer</button>
     </div>
 
     <!-- Messages d'information ou d'erreur -->
@@ -141,19 +200,29 @@ onMounted(async () => {
   margin: 0;
 }
 
-/* Style pour l'affichage de la date et l'heure */
+/* Message d'avertissement en mode hors ligne */
+.offline-message {
+  background-color: #ffcc00;
+  color: #333;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-align: center;
+}
+
 .current-time {
   margin: 20px 0;
 }
 
 .date {
-  font-size: 1.5em; /* Taille de la date */
-  margin-bottom: 10px; /* Espace entre la date et l'heure */
+  font-size: 1.5em;
+  margin-bottom: 10px;
 }
 
 .time {
-  font-size: 3em; /* Augmenter la taille de l'heure */
-  font-weight: bold; /* Mettre l'heure en gras */
+  font-size: 3em;
+  font-weight: bold;
 }
 
 .buttons {
