@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, computed, watch } from 'vue'
-import { Bar, Line, Pie, Radar } from 'vue-chartjs'
+import { Bar, Line, Radar } from 'vue-chartjs'
 import {
   Chart as ChartJS,
   Title,
@@ -43,7 +43,7 @@ const props = defineProps({
 })
 
 // Les types de graphiques disponibles
-const chartTypes = ['Bar', 'Line', 'Pie', 'Radar']
+const chartTypes = ['Bar', 'Line', 'Radar']
 const selectedChartType = ref('Bar') // Type de graphique par défaut
 
 // Composant dynamique selon le type de graphique sélectionné
@@ -51,8 +51,6 @@ const chartComponent = computed(() => {
   switch (selectedChartType.value) {
     case 'Line':
       return Line
-    case 'Pie':
-      return Pie
     case 'Radar':
       return Radar
     default:
@@ -73,11 +71,20 @@ const chartData = ref({
   ]
 })
 
-// Options du graphique
-const chartOptions = {
+// Options du graphique avec gestion du ratio d'aspect
+const chartOptions = computed(() => ({
   responsive: true,
-  maintainAspectRatio: true
-}
+  maintainAspectRatio: true, // Pour maintenir le ratio lors du redimensionnement
+  aspectRatio: window.innerWidth < 600 ? 1 : 2, // Ratio adapté aux petits écrans
+  scales: {
+    x: {
+      beginAtZero: true
+    },
+    y: {
+      beginAtZero: true
+    }
+  }
+}))
 
 // Fonction pour mettre à jour les données du graphique
 function updateChartData(data) {
@@ -141,13 +148,51 @@ watch(
 
 <template>
   <!-- Sélecteur pour changer le type de graphique -->
-  <label for="chartType">Choose Chart Type: </label>
-  <select v-model="selectedChartType" class="form-select" id="chartType">
-    <option v-for="type in chartTypes" :key="type" :value="type">{{ type }}</option>
-  </select>
+  <div class="chart-controls">
+    <select v-model="selectedChartType" class="form-select chart-select" id="chartType">
+      <option v-for="type in chartTypes" :key="type" :value="type">{{ type }}</option>
+    </select>
+  </div>
 
-  <!-- Rendu dynamique du graphique selon le type sélectionné -->
-  <component :is="chartComponent" :data="chartData" :options="chartOptions" />
+  <!-- Conteneur pour le graphique avec une classe CSS pour la taille -->
+  <div class="chart-container">
+    <!-- Rendu dynamique du graphique selon le type sélectionné -->
+    <component :is="chartComponent" :data="chartData" :options="chartOptions" />
+  </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.chart-container {
+  width: 100%;
+  max-width: 70%;
+  margin: 20px auto;
+}
+
+.chart-controls {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+
+.chart-select {
+  width: 150px;
+  margin-right: 10px;
+}
+
+@media (max-width: 600px) {
+  .chart-container {
+    max-width: 90%; 
+  }
+
+  .chart-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .chart-select {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+}
+</style>

@@ -8,6 +8,8 @@ const userId = ref(route.params.userId)
 const clockData = ref([])
 
 const currentTime = ref(getCurrentTime()) // Heure actuelle
+const currentDate = ref(new Date().toLocaleDateString()) // Date actuelle
+
 const startDateTime = ref(null) // Vérifie si on est dans une période de travail
 const clockIn = ref(false) // Statut de pointage
 const logs = ref([]) // Historique des pointages
@@ -75,17 +77,25 @@ onMounted(async () => {
 
 <template>
   <div class="time-tracker">
-    <h1 class="green">CLOCK MANAGER</h1>
+    <!-- Conteneur pour aligner le titre en haut à gauche -->
+    <div class="header">
+      <h2>Clock Manager</h2>
+    </div>
 
-    <!-- Affichage de l'heure actuelle -->
+    <!-- Affichage de la date et de l'heure actuelle -->
     <div class="current-time">
-      <p>{{ currentTime }}</p>
+      <p class="date">{{ currentDate }}</p>
+      <!-- Affiche la date du jour -->
+      <p class="time">{{ currentTime }}</p>
+      <!-- Affiche l'heure actuelle -->
     </div>
 
     <!-- Boutons d'entrée et de sortie -->
     <div class="buttons">
-      <button @click="refresh">Statut</button>
-      <button @click="clock">Pointer</button>
+      <!-- Bouton pour rafraîchir le statut -->
+      <button @click="refresh" class="btn btn-outline-dark">Statut</button>
+      <!-- Bouton pour pointer -->
+      <button @click="clock" class="btn btn-outline-dark">Pointer</button>
     </div>
 
     <!-- Messages d'information ou d'erreur -->
@@ -98,7 +108,7 @@ onMounted(async () => {
 
     <!-- Affichage du statut -->
     <div class="log">
-      <h2>Statut</h2>
+      <h3>Période en cours</h3>
       <ul>
         <li v-for="(s, index) in statut" :key="index">
           {{ s.action }}
@@ -108,7 +118,7 @@ onMounted(async () => {
 
     <!-- Historique des pointages -->
     <div class="log">
-      <h2>Historique des pointages</h2>
+      <h3>Historique des pointages</h3>
       <ul>
         <li v-for="log in logs" :key="log.timestamp">{{ log.action }} à {{ log.time }}</li>
       </ul>
@@ -119,12 +129,31 @@ onMounted(async () => {
 <style scoped>
 .time-tracker {
   text-align: center;
-  font-family: Arial, sans-serif;
+  padding: 20px;
 }
 
+.header {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+/* Style pour l'affichage de la date et l'heure */
 .current-time {
-  font-size: 2em;
   margin: 20px 0;
+}
+
+.date {
+  font-size: 1.5em; /* Taille de la date */
+  margin-bottom: 10px; /* Espace entre la date et l'heure */
+}
+
+.time {
+  font-size: 3em; /* Augmenter la taille de l'heure */
+  font-weight: bold; /* Mettre l'heure en gras */
 }
 
 .buttons {
