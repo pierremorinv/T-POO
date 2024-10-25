@@ -2,10 +2,8 @@
   <b-navbar toggleable="lg" class="custom-navbar">
     <b-navbar-brand href="#">Welcome {{ username }}</b-navbar-brand>
 
-    <!-- Bouton du menu burger -->
     <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
 
-    <!-- Les éléments du menu qui apparaissent dans le menu burger -->
     <b-collapse id="nav-collapse" is-nav>
       <b-navbar-nav class="justify-content-center">
         <b-nav-item :to="`/user`" class="mx-3">User</b-nav-item>
@@ -13,7 +11,8 @@
         <b-nav-item :to="`/workingTimes/${userId}`" class="mx-3">Working Times</b-nav-item>
         <b-nav-item :to="`/clock/${userId}`" class="mx-3">Clocks Manager</b-nav-item>
         <b-nav-item :to="`/LoginForm`" class="mx-3">Login</b-nav-item>
-        <b-nav-item href="#" class="nav-link mx-3">
+        <b-nav-item :to="`/Ticket`" class="mx-3">Ticket</b-nav-item>
+        <b-nav-item href="#" class="nav-link mx-3" @click="showReportModal = true">
           <i class="bi bi-exclamation-octagon-fill"></i>
         </b-nav-item>
         <b-nav-item :to="`/LoginForm`" class="nav-link mx-3">
@@ -22,7 +21,6 @@
       </b-navbar-nav>
     </b-collapse>
 
-    <!-- Modale pour signaler un problème -->
     <b-modal v-model="showReportModal" title="Signaler un problème" hide-footer>
       <div>
         <b-form-group label="Objet du problème">
@@ -32,7 +30,7 @@
           ></b-form-input>
         </b-form-group>
 
-        <b-form-group label="Informations supplémentaires">
+        <b-form-group label="Détails du problème">
           <b-form-textarea
             v-model="problemDetails"
             placeholder="Décrivez le problème ici"
@@ -56,9 +54,15 @@ import {
   BNavbarToggle,
   BCollapse,
   BNavbarNav,
-  BNavItem
-} from 'bootstrap-vue-next'
-import 'bootstrap-icons/font/bootstrap-icons.css'
+  BNavItem,
+  BFormGroup,
+  BFormInput,
+  BFormTextarea,
+  BButton,
+  BModal
+} from 'bootstrap-vue-next';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import { createTicket } from '../repository/TicketRepository';
 
 export default {
   name: 'NavBar',
@@ -69,11 +73,38 @@ export default {
     BCollapse,
     BNavbarNav,
     BNavItem,
+    BFormGroup,
+    BFormInput,
+    BFormTextarea,
+    BButton,
+    BModal
   },
   data() {
     return {
       username: 'Username', // Remplacer par le user qui sera connecté
-      userId: 1 // Remplacer par la méthode appropriée pour obtenir l'ID de l'utilisateur connecté
+      userId: 1, // Remplacer par la méthode appropriée pour obtenir l'ID de l'utilisateur connecté
+      showReportModal: false,
+      problemSubject: '',
+      problemDetails: ''
+    };
+  },
+  methods: {
+    closeReportModal() {
+      this.showReportModal = false;
+      this.problemSubject = '';
+      this.problemDetails = '';
+    },
+    async submitReport() {
+      const ticketData = {
+        objet: this.problemSubject,
+        issue: this.problemDetails,
+      };
+
+      // Call createTicket with the userId
+      await createTicket(ticketData, this.userId);
+      
+      // Reset form and close modal
+      this.closeReportModal();
     }
   }
 }

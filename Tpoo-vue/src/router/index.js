@@ -27,6 +27,11 @@ const router = createRouter({
       path: '/LoginForm',
       name: 'LoginForm',
       component: () => import('../components/LoginForm.vue')
+    },
+    {
+      path: '/ticket',
+      name: 'ticket',
+      component: () => import('../components/Ticket.vue')
     }
   ]
 })
