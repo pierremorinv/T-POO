@@ -1,5 +1,8 @@
 const path = 'http://localhost:4000/api/users'
 
+// mobile = 10.0.2.2
+// web = localhost:4000
+
 export async function fetchUserById(id) {
   try {
     const response = await fetch(`${path}/${id}`) // Utilisation de path ici

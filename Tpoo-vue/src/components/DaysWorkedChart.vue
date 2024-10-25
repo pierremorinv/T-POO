@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted, computed, watch } from 'vue'
 import { Bar, Line, Radar } from 'vue-chartjs'
 import {
   Chart as ChartJS,
@@ -13,7 +13,7 @@ import {
   RadarController,
   CategoryScale,
   LinearScale,
-  RadialLinearScale, // Enregistrement de l'échelle pour Radar et Pie
+  RadialLinearScale,
   Filler
 } from 'chart.js'
 import { getWorkingTimes } from '@/repository/WorkingTimeRepository'
@@ -43,7 +43,7 @@ const props = defineProps({
 })
 
 // Les types de graphiques disponibles
-const chartTypes = ['Bar', 'Line', 'Pie', 'Radar']
+const chartTypes = ['Bar', 'Line', 'Radar']
 const selectedChartType = ref('Bar') // Type de graphique par défaut
 
 // Composant dynamique selon le type de graphique sélectionné
@@ -64,24 +64,27 @@ const chartData = ref({
   datasets: [
     {
       label: 'Days Worked',
-      backgroundColor: '#007BFF',
-      borderColor: '#01BD7E',
+      backgroundColor: '#007BFF', // Couleur de fond
+      borderColor: '#01BD7E', // Couleur de bordure
       data: []
     }
   ]
 })
 
 // Options du graphique
-const chartOptions = {
+const chartOptions = computed(() => ({
   responsive: true,
-  maintainAspectRatio: true
-}
-
-// Fonction exécutée lorsque le composant est monté
-onMounted(async () => {
-  const data = await getWorkingTimes(props.userId)
-  updateChartData(data)
-})
+  maintainAspectRatio: true, // Pour maintenir le ratio lors du redimensionnement
+  aspectRatio: window.innerWidth < 600 ? 1 : 2, // Ratio adapté aux petits écrans
+  scales: {
+    x: {
+      beginAtZero: true
+    },
+    y: {
+      beginAtZero: true
+    }
+  }
+}))
 
 // Fonction pour mettre à jour les données du graphique
 function updateChartData(data) {
@@ -90,6 +93,7 @@ function updateChartData(data) {
   data.forEach((item) => {
     const month = new Date(item.start).toLocaleString('default', { month: 'long' })
 
+    // Compter les jours travaillés par mois
     if (daysWorkedPerMonth[month]) {
       daysWorkedPerMonth[month] += 1
     } else {
@@ -99,7 +103,6 @@ function updateChartData(data) {
 
   // Mise à jour réactive des labels et datasets
   chartData.value = {
-    ...chartData.value,
     labels: Object.keys(daysWorkedPerMonth),
     datasets: [
       {
@@ -111,19 +114,82 @@ function updateChartData(data) {
 
   console.log('Données mises à jour:', chartData.value)
 }
+
+// Fonction pour récupérer les données de travail de l'utilisateur
+async function fetchUserData(userId) {
+  try {
+    const data = await getWorkingTimes(userId)
+    updateChartData(data)
+  } catch (error) {
+    console.error('Erreur lors de la récupération des données:', error)
+  }
+}
+
+// Récupération des données lors du montage initial
+onMounted(async () => {
+  if (props.userId) {
+    await fetchUserData(props.userId)
+  }
+})
+
+// Surveiller les changements de l'ID utilisateur
+watch(
+  () => props.userId,
+  async (newUserId) => {
+    if (newUserId) {
+      await fetchUserData(newUserId)
+    }
+  }
+)
 </script>
 
 <template>
-  <h3>Days Worked</h3>
-
   <!-- Sélecteur pour changer le type de graphique -->
-  <label for="chartType">Choose Chart Type: </label>
-  <select v-model="selectedChartType" class="form-select" id="chartType">
-    <option v-for="type in chartTypes" :key="type" :value="type">{{ type }}</option>
-  </select>
+  <div class="chart-controls">
+    <select v-model="selectedChartType" class="form-select chart-select" id="chartType">
+      <option v-for="type in chartTypes" :key="type" :value="type">{{ type }}</option>
+    </select>
+  </div>
 
-  <!-- Composant de graphique dynamique -->
-  <component :is="chartComponent" :data="chartData" :options="chartOptions" />
+  <!-- Conteneur pour le graphique avec une classe CSS pour la taille -->
+  <div class="chart-container">
+    <!-- Composant de graphique dynamique -->
+    <component :is="chartComponent" :data="chartData" :options="chartOptions" />
+  </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.chart-container {
+  width: 100%;
+  max-width: 70%;
+  margin: 20px auto;
+}
+
+.chart-controls {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+
+.chart-select {
+  width: 150px;
+  margin-right: 10px;
+}
+
+@media (max-width: 600px) {
+  .chart-container {
+    max-width: 90%;
+  }
+
+  .chart-controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .chart-select {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+}
+</style>
