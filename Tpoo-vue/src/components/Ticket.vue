@@ -1,15 +1,12 @@
 <template>
-  <div class="mt-2 text-center">
-    <h1>Dashboard</h1>
-  </div>
   <div class="Ticket m-2">
     <input v-model="prefix" placeholder="Recherche" />
     <div class="ticket-management">
       <!-- Colonne 1 : Tableau des tickets -->
       <div class="ticket-table">
-        <table class="table table-dark table-striped table-hover m-0">
+        <table class="table table-dark table-striped m-0">
           <thead>
-            <tr class="text-center">
+            <tr>
               <th>Ticket ID</th>
               <th>Objet</th>
               <th>Actions</th>
@@ -46,47 +43,17 @@
         </div>
       </div>
     </div>
-
-    <!-- Edit Modal -->
-    <b-modal v-model="showModal" title="Update Ticket" @close="closeModal" centered hide-footer>
-      <template #modal-header>
-        <h3>Update Ticket</h3>
-        <b-button variant="close" @click="closeModal">x</b-button>
-      </template>
-      <div class="mb-3">
-        <label for="subject" class="form-label">Subject :</label>
-        <b-form-input
-          v-model="selectedTicket.objet"
-          id="subject"
-          placeholder="Subject"
-          class="mb-2"
-        ></b-form-input>
-      </div>
-      <div class="mb-3">
-        <label for="issue" class="form-label">Issue :</label>
-        <b-form-input
-          v-model="selectedTicket.issue"
-          id="issue"
-          placeholder="Issue"
-          class="mb-2"
-        ></b-form-input>
-      </div>
-      <div class="d-flex justify-content-end mt-2 w-100">
-        <b-button class="custom-create-btn" @click="updateTicket">Confirm</b-button>
-        <b-button class="custom-delete-btn" @click="closeModal">Cancel</b-button>
-      </div>
-    </b-modal>
   </div>
 </template>
 
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
-import { fetchTickets, deleteTicketById, updateTicketById } from '../repository/TicketRepository'
+import { fetchTickets, deleteTicketById } from '../repository/TicketRepository'
+// import {fetchUserById} from '../repository/UserRepository'
 
 const tickets = reactive([])
 const selectedTicket = ref(null)
 const prefix = ref('')
-const showModal = ref(false) // État pour afficher/masquer la modale
 
 const filteredTickets = computed(() =>
   tickets.filter((ticket) => {
@@ -98,6 +65,7 @@ const filteredTickets = computed(() =>
 // Chargement des tickets
 async function loadTickets() {
   const ticketData = await fetchTickets()
+  console.log(ticketData) // Add this line to check the response
   if (ticketData && Array.isArray(ticketData)) {
     tickets.splice(
       0,
@@ -117,7 +85,9 @@ async function viewTicket(ticketId) {
   const ticket = tickets.find((t) => t.id === ticketId)
   if (ticket) {
     selectedTicket.value = ticket
-    showModal.value = true
+    // Fetch username based on id_user if needed, you can implement it here
+    // const user = await fetchUserById(ticket.id_user)
+    // selectedTicket.value.username = user.username
   }
 }
 
@@ -130,26 +100,8 @@ async function deleteTicket(ticketId) {
   }
 }
 
-// Mettre à jour un ticket
-async function updateTicket() {
-  if (selectedTicket.value) {
-    await updateTicketById(selectedTicket.value.id, {
-      objet: selectedTicket.value.objet,
-      issue: selectedTicket.value.issue
-    })
-    await loadTickets()
-    closeModal()
-  }
-}
-
 // Annuler la sélection du ticket
 function cancel() {
-  selectedTicket.value = null
-}
-
-// Fermer la modale
-function closeModal() {
-  showModal.value = false
   selectedTicket.value = null
 }
 
@@ -213,79 +165,7 @@ onMounted(async () => {
 }
 
 /* Styles personnalisés pour la modale */
-.custom-modal {
-  background-color: rgb(50, 48, 48);
-  color: white;
-  border-radius: 15px;
-  padding: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.modal-header,
-.modal-footer {
-  border-bottom: 1px solid #dee2e6;
-}
-
-/* Adjustments for input and tables */
-input {
-  display: block;
-  margin-bottom: 10px;
-}
-
-label {
-  margin-bottom: 5px;
-  display: block;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-}
-
-th,
-td {
-  text-align: center;
-  border: 1px solid #3d3a3a;
-  padding: 8px;
-  color: white;
-}
-
-th {
-  background-color: #2c2e2c;
-}
-
-/* Alternance de couleurs pour les lignes */
-:deep(tbody tr:nth-child(even)) {
-  background-color: #4f4e4e; /* Gris plus clair */
-}
-
-:deep(tbody tr:nth-child(odd)) {
-  background-color: #212020; /* Gris foncé */
-}
-
-/* Hover effect for table rows */
-:deep(tbody tr:hover) {
-  background-color: #3a3a3a; /* Couleur de survol */
-}
-
-button {
-  margin-right: 5px;
-}
-
-/* Mobile View */
-@media (max-width: 768px) {
-  .ticket-management {
-    flex-direction: column;
-  }
-
-  .ticket-table,
-  .ticket-details {
-    width: 100%;
-  }
-
-  .ticket-table-wrapper {
-    overflow-x: auto;
-  }
+.ticket-table-wrapper {
+  overflow-x: auto;
 }
 </style>
