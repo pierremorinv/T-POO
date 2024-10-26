@@ -3,7 +3,7 @@
     <h1>Dashboard</h1>
   </div>
   <div class="User m-2">
-    <input v-model="prefix" placeholder="Recherche" />
+    <input class="form-control custom-width" v-model="prefix" placeholder="Recherche" />
     <div class="user-management">
       <!-- Colonne 1 : Tableau des utilisateurs -->
       <div class="user-table">
@@ -378,6 +378,17 @@ button {
 
   .user-table-wrapper {
     overflow-x: auto;
+  }
+}
+
+/* Custom width for input */
+.custom-width {
+  width: 25%;
+}
+
+@media (max-width: 768px) {
+  .custom-width {
+    width: 100%;
   }
 }
 </style>

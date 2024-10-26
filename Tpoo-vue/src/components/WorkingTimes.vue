@@ -119,15 +119,16 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="container">
-    <div class="mt-2">
-      <h1>Working Times</h1>
-    </div>
-
+  <div class="mt-2 text-center">
+    <h1>Working Times</h1>
+  </div>
+  <div class="m-3">
     <b-button @click="showCreateModal">Create a WorkingTime</b-button>
-
+  </div>
+  <div class="container">
     <!-- Create Modal -->
     <b-modal
+      class="black"
       v-model="isCreateModalVisible"
       title="Create a New Working Time"
       @close="closeCreateModal"
@@ -135,8 +136,7 @@ onMounted(async () => {
       hide-footer
     >
       <template #modal-header>
-        <h3>Create a New Working Time</h3>
-        <b-button variant="close" @click="closeCreateModal">x</b-button>
+        <p>Create a New Working Time</p>
       </template>
       <b-form-input
         v-model="newWorkingTime.start"

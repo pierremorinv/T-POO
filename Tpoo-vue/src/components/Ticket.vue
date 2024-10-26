@@ -1,46 +1,46 @@
 <template>
   <div class="Ticket m-2">
-    <input v-model="prefix" placeholder="Recherche" />
-    <div class="ticket-management">
-      <!-- Colonne 1 : Tableau des tickets -->
-      <div class="ticket-table">
-        <table class="table table-dark table-striped m-0">
-          <thead>
-            <tr>
-              <th>Ticket ID</th>
-              <th>Objet</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody class="tbody">
-            <tr v-for="ticket in filteredTickets" :key="ticket.id">
-              <td>{{ ticket.id }}</td>
-              <td>{{ ticket.objet }}</td>
-              <td>
-                <button class="btn custom-view-btn" @click="viewTicket(ticket.id)">
-                  <i class="bi bi-eye-fill"></i>
-                </button>
-                <button class="btn custom-delete-btn" @click="() => deleteTicket(ticket.id)">
-                  <i class="bi bi-trash-fill"></i>
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <input class="form-control custom-width" v-model="prefix" placeholder="Recherche" />
+  </div>
+  <div class="ticket-management">
+    <!-- Colonne 1 : Tableau des tickets -->
+    <div class="ticket-table">
+      <table class="table table-dark table-striped m-0">
+        <thead>
+          <tr>
+            <th>Ticket ID</th>
+            <th>Objet</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody class="tbody">
+          <tr v-for="ticket in filteredTickets" :key="ticket.id">
+            <td>{{ ticket.id }}</td>
+            <td>{{ ticket.objet }}</td>
+            <td>
+              <button class="btn custom-view-btn" @click="viewTicket(ticket.id)">
+                <i class="bi bi-eye-fill"></i>
+              </button>
+              <button class="btn custom-delete-btn" @click="() => deleteTicket(ticket.id)">
+                <i class="bi bi-trash-fill"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-      <!-- Colonne 2 : Détails du ticket -->
-      <div class="ticket-details" v-if="selectedTicket">
-        <h3 class="text-center">Ticket Details</h3>
-        <p><strong>User ID:</strong> {{ selectedTicket.id_user }}</p>
-        <p><strong>Objet:</strong> {{ selectedTicket.objet }}</p>
-        <p><strong>Issue:</strong> {{ selectedTicket.issue }}</p>
-        <div class="buttons text-center">
-          <button class="btn custom-delete-btn" @click="deleteTicket(selectedTicket.id)">
-            Delete
-          </button>
-          <button class="btn custom-cancel-btn" @click="cancel">Cancel</button>
-        </div>
+    <!-- Colonne 2 : Détails du ticket -->
+    <div class="ticket-details" v-if="selectedTicket">
+      <h3 class="text-center">Ticket Details</h3>
+      <p><strong>User ID:</strong> {{ selectedTicket.id_user }}</p>
+      <p><strong>Objet:</strong> {{ selectedTicket.objet }}</p>
+      <p><strong>Issue:</strong> {{ selectedTicket.issue }}</p>
+      <div class="buttons text-center">
+        <button class="btn custom-delete-btn" @click="deleteTicket(selectedTicket.id)">
+          Delete
+        </button>
+        <button class="btn custom-cancel-btn" @click="cancel">Cancel</button>
       </div>
     </div>
   </div>
@@ -167,5 +167,14 @@ onMounted(async () => {
 /* Styles personnalisés pour la modale */
 .ticket-table-wrapper {
   overflow-x: auto;
+}
+.custom-width {
+  width: 25%;
+}
+
+@media (max-width: 768px) {
+  .custom-width {
+    width: 100%;
+  }
 }
 </style>
