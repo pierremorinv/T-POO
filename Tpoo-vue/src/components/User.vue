@@ -1,12 +1,15 @@
 <template>
+  <div class="mt-2 text-center">
+    <h1>Dashboard</h1>
+  </div>
   <div class="User m-2">
     <input v-model="prefix" placeholder="Recherche" />
     <div class="user-management">
       <!-- Colonne 1 : Tableau des utilisateurs -->
       <div class="user-table">
-        <table class="table table-dark table-striped m-0">
+        <table class="table table-dark table-striped table-hover m-0">
           <thead>
-            <tr>
+            <tr class="text-center">
               <th>Username</th>
               <th>Email</th>
               <th>Password</th>
@@ -71,46 +74,44 @@
       </div>
     </div>
 
-    <!-- Modale Bootstrap -->
-    <div class="modal fade show" tabindex="-1" style="display: block" v-if="showModal">
-      <div class="modal-dialog">
-        <div class="modal-content custom-modal">
-          <div class="modal-header">
-            <h5 class="modal-title">Update User</h5>
-            <button type="button" class="btn-close" aria-label="Close" @click="closeModal"></button>
-          </div>
-          <div class="modal-body">
-            <div class="mb-3">
-              <label for="username" class="form-label">Username :</label>
-              <input v-model="first" id="username" placeholder="Username" class="form-control" />
-            </div>
-            <div class="mb-3">
-              <label for="email" class="form-label">Email :</label>
-              <input v-model="last" id="email" placeholder="Email" class="form-control" />
-            </div>
-            <div class="mb-3">
-              <label for="password" class="form-label">Password :</label>
-              <input
-                v-model="password"
-                id="password"
-                type="password"
-                placeholder="Password"
-                class="form-control"
-              />
-            </div>
-
-            <div class="form-check mb-3">
-              <input v-model="isManager" id="isManager" type="checkbox" class="form-check-input" />
-              <label for="isManager" class="form-check-label">Is Manager</label>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <button class="btn custom-edit-btn" @click="update">Confirm</button>
-            <button class="btn custom-delete-btn" @click="closeModal">Cancel</button>
-          </div>
-        </div>
+    <!-- Edit Modal -->
+    <b-modal v-model="showModal" title="Update User" @close="closeModal" centered hide-footer>
+      <template #modal-header>
+        <h3>Update User</h3>
+        <b-button variant="close" @click="closeModal">x</b-button>
+      </template>
+      <div class="mb-3">
+        <label for="username" class="form-label">Username :</label>
+        <b-form-input
+          v-model="first"
+          id="username"
+          placeholder="Username"
+          class="mb-2"
+        ></b-form-input>
       </div>
-    </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email :</label>
+        <b-form-input v-model="last" id="email" placeholder="Email" class="mb-2"></b-form-input>
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">Password :</label>
+        <b-form-input
+          v-model="password"
+          id="password"
+          type="password"
+          placeholder="Password"
+          class="mb-2"
+        ></b-form-input>
+      </div>
+      <div class="form-check mb-3">
+        <input v-model="isManager" id="isManager" type="checkbox" class="form-check-input" />
+        <label for="isManager" class="form-check-label">Is Manager</label>
+      </div>
+      <div class="d-flex justify-content-end mt-2 w-100">
+        <b-button class="custom-create-btn" @click="update">Confirm</b-button>
+        <b-button class="custom-delete-btn" @click="closeModal">Cancel</b-button>
+      </div>
+    </b-modal>
   </div>
 </template>
 
@@ -336,9 +337,9 @@ table {
 
 th,
 td {
+  text-align: center;
   border: 1px solid #3d3a3a;
   padding: 8px;
-  text-align: left;
   color: white;
 }
 
@@ -353,6 +354,11 @@ th {
 
 :deep(tbody tr:nth-child(odd)) {
   background-color: #212020; /* Gris foncé */
+}
+
+/* Hover effect for table rows */
+:deep(tbody tr:hover) {
+  background-color: #3a3a3a; /* Couleur de survol */
 }
 
 button {

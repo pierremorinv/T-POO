@@ -51,6 +51,9 @@ export default {
 <template>
   <div class="container mt-5">
     <form class="form" @submit.prevent="onSubmit">
+      <div class="text-center">
+        <h1>Login</h1>
+      </div>
       <div v-if="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
       <!-- Div pour afficher le message d'erreur -->
       <div class="form-group">
@@ -75,9 +78,7 @@ export default {
           placeholder="Enter email"
           required
         />
-        <small id="emailHelp" class="form-text text-muted">
-          We'll never share your email with anyone else.
-        </small>
+        <small id="emailHelp"> We'll never share your email with anyone else. </small>
       </div>
       <div class="mt-4 text-end">
         <button type="submit" class="btn btn-primary">Login</button>
@@ -96,12 +97,27 @@ export default {
 </template>
 
 <style>
+.container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  color: white;
+}
 .form {
+  width: 50%;
   background-color: #484848;
   padding: 5%;
   border-radius: 15px;
 }
 .alert-danger {
   color: red;
+}
+@media (max-width: 800px) {
+  .form {
+    width: 100%; /* 100% de la largeur pour les écrans de moins de 800 pixels */
+  }
+}
+small {
+  color: white; /* Couleur du texte pour les éléments de texte */
 }
 </style>
